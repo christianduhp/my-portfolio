@@ -99,6 +99,10 @@ h6 {
   flex-shrink: 0;
 }
 
+.logo img {
+  width: auto;
+}
+
 .nav-menu {
   display: flex;
   align-items: center;
