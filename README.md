@@ -1,6 +1,6 @@
 # Christian Oliveira | Sistemas Sob Medida, Automação e Integrações
 
-Portfólio profissional e vitrine de soluções tecnológicas desenvolvidas por **Christian Oliveira** para empresas — com foco em sistemas web personalizados, automação de processos operacionais e integrações entre ferramentas.
+Portfólio profissional e vitrine de soluções tecnológicas desenvolvidas por **Christian Oliveira** para empresas - com foco em sistemas web personalizados, automação de processos operacionais e integrações entre ferramentas.
 
 ### ✨ [**Acesse o site no ar**](https://christianduhp.github.io/my-portfolio/)
 

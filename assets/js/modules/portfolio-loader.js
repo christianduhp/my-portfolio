@@ -55,7 +55,7 @@ const PortfolioApp = {
     async fetchProjects() {
       try {
         const response = await fetch(
-          `assets/data/projects.json?v=${new Date().getTime()}`
+          `assets/data/projects.json?v=${new Date().getTime()}`,
         );
         if (!response.ok) throw new Error("Erro ao carregar casos de uso.");
         const data = await response.json();
@@ -81,7 +81,7 @@ const PortfolioApp = {
             img.src = img.dataset.fallback || FALLBACK_IMAGE;
             img.classList.add("is-fallback-image");
           },
-          { once: true }
+          { once: true },
         );
       });
     },
@@ -93,19 +93,19 @@ const PortfolioApp = {
       const title = escapeHtml(project.title);
       const subtitle = escapeHtml(project.subtitle);
       const categoryLabel = escapeHtml(
-        project.categoryLabel || "Solução Empresarial"
+        project.categoryLabel || "Solução Empresarial",
       );
       const thumb = escapeHtml(sanitizeAssetPath(project.thumbnailImage));
       const problemText = escapeHtml(
-        project.problem || project.challenge || ""
+        project.problem || project.challenge || "",
       );
       const solutionText = escapeHtml(project.solution || "");
       const resultText = escapeHtml(
         project.practicalResult ||
-          "Mais agilidade operacional, redução de retrabalho manual e centralização das informações."
+          "Mais agilidade operacional, redução de retrabalho manual e centralização das informações.",
       );
       const waHref = escapeHtml(
-        PortfolioApp.utils.buildProjectWaLink(project.title)
+        PortfolioApp.utils.buildProjectWaLink(project.title),
       );
 
       return `
@@ -171,16 +171,16 @@ const PortfolioApp = {
       const title = escapeHtml(project.title);
       const subtitle = escapeHtml(project.subtitle);
       const categoryLabel = escapeHtml(
-        project.categoryLabel || "Estudo de Caso"
+        project.categoryLabel || "Estudo de Caso",
       );
       const heroImage = escapeHtml(sanitizeAssetPath(project.heroImage));
       const problemText = escapeHtml(
-        project.problem || project.challenge || ""
+        project.problem || project.challenge || "",
       );
       const solutionText = escapeHtml(project.solution || "");
       const resultText = escapeHtml(
         project.practicalResult ||
-          "Mais agilidade operacional, redução de retrabalho manual e centralização das informações."
+          "Mais agilidade operacional, redução de retrabalho manual e centralização das informações.",
       );
       const clientText = escapeHtml(project.client || "");
       const roleText = escapeHtml(project.myRole || "");
@@ -189,12 +189,15 @@ const PortfolioApp = {
       const nextId = sanitizeId(nextProject.id);
       const nextTitle = escapeHtml(nextProject.title);
       const waHref = escapeHtml(
-        PortfolioApp.utils.buildProjectWaLink(project.title)
+        PortfolioApp.utils.buildProjectWaLink(project.title),
       );
       const safeLiveLink = sanitizeExternalUrl(project.liveLink);
 
       let deliverablesHtml = "";
-      if (Array.isArray(project.deliverables) && project.deliverables.length > 0) {
+      if (
+        Array.isArray(project.deliverables) &&
+        project.deliverables.length > 0
+      ) {
         deliverablesHtml = `
           <div class="case-detail-card glass-effect">
             <h2><i class="fas fa-check-circle" style="color: var(--primary-hover);"></i> O que foi implementado</h2>
@@ -207,7 +210,10 @@ const PortfolioApp = {
       }
 
       let galleryHtml = "";
-      if (Array.isArray(project.galleryImages) && project.galleryImages.length > 0) {
+      if (
+        Array.isArray(project.galleryImages) &&
+        project.galleryImages.length > 0
+      ) {
         galleryHtml = `
           <section class="project-gallery" data-aos="fade-up">
             <h2>Telas e Demonstração Visual</h2>
@@ -218,7 +224,7 @@ const PortfolioApp = {
                   const safeImg = escapeHtml(sanitizeAssetPath(img));
                   return `
                   <a href="${safeImg}" class="gallery-item">
-                    <img src="${safeImg}" data-fallback="${FALLBACK_IMAGE}" alt="Captura de tela ${idx + 1} — ${title}" loading="lazy">
+                    <img src="${safeImg}" data-fallback="${FALLBACK_IMAGE}" alt="Captura de tela ${idx + 1} - ${title}" loading="lazy">
                   </a>`;
                 })
                 .join("")}
@@ -248,7 +254,7 @@ const PortfolioApp = {
             </a>
           </div>
           <div class="project-hero-image-wrap">
-            <img src="${heroImage}" data-fallback="${FALLBACK_IMAGE}" alt="Visão principal — ${title}">
+            <img src="${heroImage}" data-fallback="${FALLBACK_IMAGE}" alt="Visão principal - ${title}">
           </div>
         </section>
 
@@ -322,7 +328,9 @@ const PortfolioApp = {
 
       const featured = PortfolioApp.state.projects.filter((p) => p.featured);
       const listToRender =
-        featured.length > 0 ? featured : PortfolioApp.state.projects.slice(0, 3);
+        featured.length > 0
+          ? featured
+          : PortfolioApp.state.projects.slice(0, 3);
 
       container.innerHTML = listToRender
         .map((p) => PortfolioApp.templates.createFeaturedCaseCard(p))
@@ -357,7 +365,7 @@ const PortfolioApp = {
         PortfolioApp.elements.filterButtons.forEach((btn) => {
           btn.addEventListener("click", () => {
             PortfolioApp.elements.filterButtons.forEach((b) =>
-              b.classList.remove("active")
+              b.classList.remove("active"),
             );
             btn.classList.add("active");
             renderFiltered(btn.dataset.filter || "all");
@@ -384,11 +392,11 @@ const PortfolioApp = {
         projects[(currentIndex - 1 + projects.length) % projects.length];
       const nextProject = projects[(currentIndex + 1) % projects.length];
 
-      document.title = `${project.title} | Christian Oliveira — Soluções para Empresas`;
+      document.title = `${project.title} | Christian Oliveira - Soluções para Empresas`;
       content.innerHTML = PortfolioApp.templates.createSingleProjectPage(
         project,
         prevProject,
-        nextProject
+        nextProject,
       );
       PortfolioApp.utils.attachImageFallbacks(content);
 
