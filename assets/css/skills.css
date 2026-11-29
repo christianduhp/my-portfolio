@@ -1,52 +1,91 @@
-.skills-section {
-  padding: 6rem 2rem;
-  max-width: var(--container-width);
-  margin: 0 auto;
-  text-align: center;
-}
-
-.skills-categories {
+/* Differentials & Complementary Technical Qualification Seal */
+.differentials-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-  margin-top: 3rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
   text-align: left;
 }
 
-.skill-category {
+.differential-card {
   padding: 2rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-lg);
+  transition: var(--transition-smooth);
 }
 
-.skill-category h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1.5rem;
+.differential-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+}
+
+.differential-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: rgba(41, 116, 245, 0.14);
+  border: 1px solid rgba(41, 116, 245, 0.25);
+  color: var(--primary-hover);
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: var(--text-color);
+  justify-content: center;
+  font-size: 1.15rem;
+  margin-bottom: 1.15rem;
 }
 
-.skill-category h3 i {
-  color: var(--primary-color);
+.differential-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
 }
 
-.skill-category ul {
-  list-style: none;
-  padding-left: 5px;
-}
-
-.skill-category ul li {
+.differential-card p {
+  font-size: 0.935rem;
   color: var(--secondary-text-color);
-  margin-bottom: 0.75rem;
-  position: relative;
-  padding-left: 20px;
+  line-height: 1.6;
 }
 
-.skill-category ul li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--primary-color);
-  font-weight: bold;
+.tech-seal-box {
+  margin-top: 2.5rem;
+  padding: 1.5rem 2rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.tech-seal-info {
+  max-width: 440px;
+}
+
+.tech-seal-info span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary-hover);
+  margin-bottom: 0.25rem;
+}
+
+.tech-seal-info p {
+  font-size: 0.9rem;
+  color: var(--secondary-text-color);
+}
+
+.tech-seal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tech-seal-tag {
+  font-size: 0.8rem;
+  color: var(--secondary-text-color);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
 }

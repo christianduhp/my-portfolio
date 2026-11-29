@@ -2,19 +2,36 @@ export function initTypingEffect() {
   const typingElement = document.querySelector(".typing");
   if (!typingElement) return;
 
-  new Typed(".typing", {
-    strings: [
-      "Desenvolvendo software que resolve problemas reais",
-      "Automatizando processos para acelerar seu negócio",
-      "Soluções escaláveis e de alta performance",
-      "Da arquitetura complexa à experiência do usuário",
-      "Menos tarefas repetitivas, mais resultados estratégicos",
-      "Transformando ideias complexas em software intuitivo",
-      "Performance, segurança e escalabilidade em cada projeto",
-    ],
-    typeSpeed: 50,
-    backSpeed: 30,
-    backDelay: 2500,
-    loop: true,
-  });
+  const strings = [
+    "Leitura automática de PDFs, XML de NF-e e extratos bancários",
+    "Painéis de controle financeiro, cobranças e fluxo de caixa",
+    "Integração entre planilhas, sistemas internos e WhatsApp",
+    "Menos digitação manual e mais controle sobre a operação",
+  ];
+
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prefersReducedMotion) {
+    typingElement.textContent = strings[0];
+    return;
+  }
+
+  const setupTyped = () => {
+    if (typeof window.Typed === "undefined") return false;
+
+    new window.Typed(".typing", {
+      strings,
+      typeSpeed: 40,
+      backSpeed: 22,
+      backDelay: 2800,
+      loop: true,
+    });
+    return true;
+  };
+
+  if (!setupTyped()) {
+    window.addEventListener("load", setupTyped, { once: true });
+  }
 }

@@ -1,112 +1,101 @@
 export function initParticlesJS() {
-  particlesJS("particles-js", {
-    particles: {
-      number: {
-        value: 30,
-        density: {
-          enable: true,
-          value_area: 800,
-        },
-      },
-      color: {
-        value: "#ffffff",
-      },
-      shape: {
-        type: "circle",
-        stroke: {
-          width: 0,
-          color: "#000000",
-        },
-        polygon: {
-          nb_sides: 5,
-        },
-        image: {
-          src: "img/github.svg",
-          width: 100,
-          height: 100,
-        },
-      },
-      opacity: {
-        value: 0.5,
-        random: false,
-        anim: {
-          enable: false,
-          speed: 1,
-          opacity_min: 0.1,
-          sync: false,
-        },
-      },
-      size: {
-        value: 3,
-        random: true,
-        anim: {
-          enable: false,
-          speed: 1,
-          size_min: 0.1,
-          sync: false,
-        },
-      },
-      line_linked: {
-        enable: true,
-        distance: 150,
-        color: "#ffffff",
-        opacity: 0.4,
-        width: 1,
-      },
-      move: {
-        enable: true,
-        speed: 6,
-        direction: "none",
-        random: false,
-        straight: false,
-        out_mode: "out",
-        bounce: false,
-        attract: {
-          enable: false,
-          rotateX: 600,
-          rotateY: 1200,
-        },
-      },
-    },
-    interactivity: {
-      detect_on: "canvas",
-      events: {
-        onhover: {
-          enable: true,
-          mode: "grab",
-        },
-        onclick: {
-          enable: true,
-          mode: "remove",
-        },
-        resize: true,
-      },
-      modes: {
-        grab: {
-          distance: 180,
-          line_linked: {
-            opacity: 1,
+  const container = document.getElementById("particles-js");
+  if (!container) return;
+
+  const motionQuery = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : null;
+
+  const renderParticles = () => {
+    if (typeof window.particlesJS === "undefined") return false;
+
+    const reduceMotion = motionQuery ? motionQuery.matches : false;
+    const isMobile = window.innerWidth < 768;
+
+    // Limpa instância anterior caso haja atualização de preferência de movimento
+    if (window.pJSDom && window.pJSDom.length > 0) {
+      window.pJSDom.forEach((instance) => {
+        if (instance && instance.pJS && instance.pJS.fn && instance.pJS.fn.vendors) {
+          instance.pJS.fn.vendors.destroypJS();
+        }
+      });
+      window.pJSDom = [];
+    }
+
+    window.particlesJS("particles-js", {
+      particles: {
+        number: {
+          value: reduceMotion ? 50 : isMobile ? 20 : 34,
+          density: {
+            enable: true,
+            value_area: 1100,
           },
         },
-        bubble: {
-          distance: 400,
-          size: 40,
-          duration: 2,
-          opacity: 8,
-          speed: 1,
+        color: {
+          value: "#6ba1ff",
         },
-        repulse: {
-          distance: 200,
-          duration: 5,
+        shape: {
+          type: "circle",
         },
-        push: {
-          particles_nb: 4,
+        opacity: {
+          value: reduceMotion ? 0.5 : 0.8,
+          random: true,
+          anim: {
+            enable: false,
+          },
         },
-        remove: {
-          particles_nb: 2,
+        size: {
+          value: reduceMotion ? 1.5 : 2.2,
+          random: true,
+          anim: {
+            enable: false,
+          },
+        },
+        line_linked: {
+          enable: true,
+          distance: isMobile ? 130 : 155,
+          color: "#6ba1ff",
+          opacity: reduceMotion ? 0.12 : 0.17,
+          width: 1,
+        },
+        move: {
+          enable: !reduceMotion,
+          speed: 0.75,
+          direction: "none",
+          random: true,
+          straight: false,
+          out_mode: "out",
+          bounce: false,
+          attract: {
+            enable: false,
+          },
         },
       },
-    },
-    retina_detect: true,
-  });
+      interactivity: {
+        detect_on: "canvas",
+        events: {
+          onhover: {
+            enable: false,
+          },
+          onclick: {
+            enable: false,
+          },
+          resize: true,
+        },
+      },
+      retina_detect: true,
+    });
+
+    return true;
+  };
+
+  if (!renderParticles()) {
+    window.addEventListener("load", renderParticles, { once: true });
+  }
+
+  if (motionQuery && typeof motionQuery.addEventListener === "function") {
+    motionQuery.addEventListener("change", () => {
+      renderParticles();
+    });
+  }
 }

@@ -4,104 +4,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projetos | Christian Oliveira</title>
+    <title>Casos de Uso e Projetos | Christian Oliveira — Sistemas e Automação</title>
+    <meta name="description" content="Conheça sistemas personalizados, painéis administrativos, automações de processos e integrações desenvolvidas por Christian Oliveira para empresas.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://christianduhp.github.io/my-portfolio/projetos.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Casos de Uso e Projetos | Christian Oliveira">
+    <meta property="og:description" content="Sistemas internos, painéis financeiros, automação de documentos e soluções web sob medida.">
+    <meta property="og:url" content="https://christianduhp.github.io/my-portfolio/projetos.html">
+    <meta property="og:image" content="https://christianduhp.github.io/my-portfolio/assets/images/projects/central-automacoes.webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" href="assets/images/logo-white.svg" type="image/svg+xml">
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
 </head>
 
 <body>
-    <div id="particles-js"></div>
+    <div id="particles-js" aria-hidden="true"></div>
 
     <header class="header glass-effect">
         <nav class="navbar" aria-label="Menu principal">
-            <a href="index.html" class="logo">
-                <img src="assets/images/logo-white.svg" alt="Christian Oliveira Logo" height="50">
+            <a href="index.html" class="logo" aria-label="Christian Oliveira — Página Inicial">
+                <img src="assets/images/logo-white.svg" alt="Christian Oliveira" height="44">
             </a>
 
-            <input type="checkbox" id="nav-toggle" class="nav-toggle">
-            <label for="nav-toggle" class="nav-toggle-label">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Abrir menu de navegação">
+            <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
                 <span></span>
             </label>
 
             <ul class="nav-menu">
-                <li><a href="#services" data-aos="fade-down" data-aos-delay="300">Soluções</a></li>
-                <li><a href="#projects" data-aos="fade-down" data-aos-delay="300">Portfólio</a></li>
-                <li><a href="#process" data-aos="fade-down" data-aos-delay="300">Processo</a></li>
-                <li><a href="#skills" data-aos="fade-down" data-aos-delay="300">Especialidades</a></li>
-                <li><a href="#about" data-aos="fade-down" data-aos-delay="300">Sobre</a></li>
-                <li><a href="#contact" data-aos="fade-down" data-aos-delay="300">Contato</a></li>
+                <li><a href="index.html#services">Soluções</a></li>
+                <li><a href="projetos.html" class="active">Casos de Uso</a></li>
+                <li><a href="index.html#differentials">Diferenciais</a></li>
+                <li><a href="index.html#process">Como Funciona</a></li>
+                <li><a href="index.html#about">Sobre</a></li>
+                <li><a href="index.html#contact">Contato</a></li>
+                <li>
+                    <a href="https://wa.me/5511975674377?text=Ol%C3%A1%2C%20Christian%21%20Encontrei%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20automa%C3%A7%C3%A3o%20de%20processos%20ou%20um%20sistema%20sob%20medida%20para%20a%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="nav-cta">
+                        <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
+
     <main>
         <section class="page-hero">
-            <h1 data-aos="fade-down">Meus Projetos</h1>
-            <p data-aos="fade-up">Uma coleção de projetos que demonstram minha paixão por criar soluções digitais.</p>
+            <span class="section-eyebrow" data-aos="fade-down">Portfólio Aplicado</span>
+            <h1 data-aos="fade-up">Casos de Uso e Sistemas Desenvolvidos</h1>
+            <p data-aos="fade-up" data-aos-delay="80">
+                Explore automações operacionais, painéis de gestão financeira e interna, plataformas web e soluções analíticas desenvolvidas na prática.
+            </p>
         </section>
 
         <section class="projects-section" style="padding-top: 3rem;">
-            <div class="projects-grid" id="projects-grid-all">
+            <div class="projects-filter-bar" role="group" aria-label="Filtrar projetos por categoria">
+                <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+                <button type="button" class="filter-btn" data-filter="automacao">Automação &amp; Documentos</button>
+                <button type="button" class="filter-btn" data-filter="sistemas">Sistemas de Gestão</button>
+                <button type="button" class="filter-btn" data-filter="web">Sites &amp; Integrações</button>
+                <button type="button" class="filter-btn" data-filter="dados">Indicadores &amp; Dados</button>
+            </div>
+
+            <div class="projects-grid" id="projects-grid-all"></div>
+
+            <div class="services-cta-bar glass-effect" data-aos="fade-up">
+                <div>
+                    <strong>Precisa de uma solução personalizada para a realidade da sua empresa?</strong>
+                    <p>Converse comigo pelo WhatsApp para entendermos a sua rotina e avaliar o melhor caminho.</p>
+                </div>
+                <a href="https://wa.me/5511975674377?text=Ol%C3%A1%2C%20Christian%21%20Encontrei%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20automa%C3%A7%C3%A3o%20de%20processos%20ou%20um%20sistema%20sob%20medida%20para%20a%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="cta-button whatsapp-primary">
+                    <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                </a>
             </div>
         </section>
     </main>
 
-    <footer class="footer glass-effect">
+    <footer class="footer">
         <div class="footer-grid">
-            <div class="footer-column brand" data-aos="fade-up" data-aos-delay="100">
-                <a href="index.html" class="logo">
-                    <img src="assets/images/logo-white.svg" alt="Christian Oliveira Logo" height="70">
+            <div class="footer-column brand">
+                <a href="index.html" class="logo" aria-label="Christian Oliveira">
+                    <img src="assets/images/logo-white.svg" alt="Christian Oliveira" height="52">
                 </a>
-                <p>Engenheiro e Arquiteto de Software criando soluções digitais para o futuro.</p>
+                <p>Desenvolvimento de sistemas web personalizados, automação de processos operacionais e integrações entre ferramentas para empresas.</p>
             </div>
-            <div class="footer-column" data-aos="fade-up" data-aos-delay="200">
+
+            <div class="footer-column">
                 <h4>Navegação</h4>
                 <ul>
-                    <li><a href="#services" data-aos="fade-down" data-aos-delay="300">Soluções</a></li>
-                    <li><a href="#projects" data-aos="fade-down" data-aos-delay="300">Portfólio</a></li>
-                    <li><a href="#process" data-aos="fade-down" data-aos-delay="300">Processo</a></li>
-                    <li><a href="#skills" data-aos="fade-down" data-aos-delay="300">Especialidades</a></li>
-                    <li><a href="#about" data-aos="fade-down" data-aos-delay="300">Sobre</a></li>
-                    <li><a href="#contact" data-aos="fade-down" data-aos-delay="300">Contato</a></li>
+                    <li><a href="index.html#services">Soluções</a></li>
+                    <li><a href="index.html#projects">Casos de Uso</a></li>
+                    <li><a href="index.html#differentials">Diferenciais</a></li>
+                    <li><a href="index.html#process">Como Funciona</a></li>
+                    <li><a href="index.html#about">Sobre</a></li>
+                    <li><a href="index.html#contact">Contato</a></li>
                 </ul>
             </div>
-            <div class="footer-column" data-aos="fade-up" data-aos-delay="300">
+
+            <div class="footer-column">
                 <h4>Contato</h4>
                 <ul>
+                    <li><a href="https://wa.me/5511975674377?text=Ol%C3%A1%2C%20Christian%21%20Encontrei%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20automa%C3%A7%C3%A3o%20de%20processos%20ou%20um%20sistema%20sob%20medida%20para%20a%20minha%20empresa." target="_blank" rel="noopener noreferrer">WhatsApp: (11) 97567-4377</a></li>
                     <li><a href="mailto:ch.oliveira.solutions@gmail.com">ch.oliveira.solutions@gmail.com</a></li>
-                    <li><a href="https://wa.me/5511975674377">(11) 97567-4377</a></li>
-                    <li>São Paulo, SP, Brasil</li>
+                    <li>São Paulo, SP — Brasil</li>
                 </ul>
             </div>
-            <div class="footer-column" data-aos="fade-up" data-aos-delay="400">
+
+            <div class="footer-column">
                 <h4>Redes</h4>
                 <div class="social-links-footer">
-                    <a href="https://www.linkedin.com/in/christian-eduardo-oliveira/" target="_blank"
-                        aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/christianduhp" target="_blank" aria-label="GitHub"><i
-                            class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/christian-eduardo-oliveira" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/christianduhp" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 </div>
             </div>
         </div>
+
         <div class="footer-bottom">
-            <p>© <span class="year">2025</span> Christian Oliveira. Todos os direitos reservados.</p>
+            <p>© 2027 Christian Oliveira. Todos os direitos reservados.</p>
+            <span class="footer-note">Sistemas sob medida, automação de processos e integrações</span>
         </div>
     </footer>
 
-    <script src="assets/js/main.js" type="module" defer></script>
-    <script src="assets/js/particles.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <a href="https://wa.me/5511975674377?text=Ol%C3%A1%2C%20Christian%21%20Encontrei%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20automa%C3%A7%C3%A3o%20de%20processos%20ou%20um%20sistema%20sob%20medida%20para%20a%20minha%20empresa." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
+    <script src="assets/js/particles.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+    <script src="assets/js/main.js" type="module" defer></script>
 </body>
 
 </html>

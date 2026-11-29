@@ -12,9 +12,10 @@ export function initScrollSpy() {
         if (entry.isIntersecting) {
           const sectionId = entry.target.id;
 
-          const correspondingLink = navLinksArray.find(
-            (link) => link.getAttribute("href").substring(1) === sectionId
-          );
+          const correspondingLink = navLinksArray.find((link) => {
+            const href = link.getAttribute("href");
+            return href && href.startsWith("#") && href.slice(1) === sectionId;
+          });
 
           if (correspondingLink) {
             navLinks.forEach((link) => link.classList.remove("active"));

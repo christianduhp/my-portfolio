@@ -1,278 +1,416 @@
+const WA_PHONE = "5511975674377";
+const FALLBACK_IMAGE = "assets/images/logo-white.svg";
+
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function sanitizeAssetPath(path) {
+  if (typeof path !== "string") return FALLBACK_IMAGE;
+  const trimmed = path.trim();
+  if (/^assets\/[a-zA-Z0-9_./-]+$/.test(trimmed) && !trimmed.includes("..")) {
+    return trimmed;
+  }
+  return FALLBACK_IMAGE;
+}
+
+function sanitizeExternalUrl(url) {
+  if (typeof url !== "string") return null;
+  try {
+    const parsed = new URL(url.trim(), window.location.origin);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function sanitizeId(id) {
+  if (typeof id !== "string") return "";
+  return id.replace(/[^a-zA-Z0-9_-]/g, "");
+}
+
 const PortfolioApp = {
-  // REFERÊNCIAS AOS ELEMENTOS DO DOM
   elements: {
     homepageGrid: document.getElementById("projects-grid-homepage"),
     allProjectsGrid: document.getElementById("projects-grid-all"),
     caseStudyContent: document.getElementById("case-study-content"),
+    filterButtons: document.querySelectorAll(".filter-btn"),
   },
 
-  // ESTADO DA APLICAÇÃO
   state: {
     projects: [],
+    activeFilter: "all",
   },
 
-  // FUNÇÕES UTILITÁRIAS
   utils: {
     async fetchProjects() {
       try {
         const response = await fetch(
           `assets/data/projects.json?v=${new Date().getTime()}`
         );
-        if (!response.ok) throw new Error("Erro ao carregar projetos.");
-        return await response.json();
+        if (!response.ok) throw new Error("Erro ao carregar casos de uso.");
+        const data = await response.json();
+        return Array.isArray(data) ? data : [];
       } catch (error) {
         console.error(error);
         return [];
       }
     },
-    shuffleArray(array) {
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-      }
-      return array;
+    buildProjectWaLink(projectTitle) {
+      const safeTitle = String(projectTitle || "").trim();
+      const msg = `Olá, Christian! Encontrei seu site, vi o caso "${safeTitle}" e gostaria de entender como posso aplicar uma solução parecida na minha empresa.`;
+      return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
+    },
+    attachImageFallbacks(root) {
+      if (!root) return;
+      root.querySelectorAll("img[data-fallback]").forEach((img) => {
+        img.addEventListener(
+          "error",
+          () => {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = "true";
+            img.src = img.dataset.fallback || FALLBACK_IMAGE;
+            img.classList.add("is-fallback-image");
+          },
+          { once: true }
+        );
+      });
     },
   },
 
-  // GERADORES DE HTML (TEMPLATES)
   templates: {
-    createProjectCard(project, index) {
-      const isLarge = project.isLarge ? "large-column" : "";
-      const cardContent = this.createProjectCardContent(project);
-      return `<a href="projeto-template.html?id=${project.id}" class="project-card ${isLarge}" data-id="${project.id}">${cardContent}</a>`;
-    },
-    createProjectCardContent(project) {
-      return `
-        <img src="${project.thumbnailImage}" alt="Mockup do ${project.title}">
-        <div class="project-info">
-            <h3>${project.title}</h3>
-            <p>${project.subtitle}</p>
-        </div>`;
-    },
-    createSingleProjectPage(project, prevProject, nextProject) {
-      let galleryHtml = "";
-      if (project.galleryImages && project.galleryImages.length > 0) {
-        galleryHtml = `
-    <section class="project-gallery" data-aos="fade-up">
-        <h2>Galeria</h2>
-        <div class="masonry-gallery"> 
-            ${project.galleryImages
-              .map(
-                (img) => `
-                <a href="${img}" class="gallery-item">
-                    <img src="${img}" alt="Imagem da galeria do projeto ${project.title}">
-                </a>
-            `
-              )
-              .join("")}
-        </div>
-    </section>`;
-      }
+    createFeaturedCaseCard(project) {
+      const id = sanitizeId(project.id);
+      const title = escapeHtml(project.title);
+      const subtitle = escapeHtml(project.subtitle);
+      const categoryLabel = escapeHtml(
+        project.categoryLabel || "Solução Empresarial"
+      );
+      const thumb = escapeHtml(sanitizeAssetPath(project.thumbnailImage));
+      const problemText = escapeHtml(
+        project.problem || project.challenge || ""
+      );
+      const solutionText = escapeHtml(project.solution || "");
+      const resultText = escapeHtml(
+        project.practicalResult ||
+          "Mais agilidade operacional, redução de retrabalho manual e centralização das informações."
+      );
+      const waHref = escapeHtml(
+        PortfolioApp.utils.buildProjectWaLink(project.title)
+      );
 
       return `
-            <section class="project-hero">
-                <div class="project-header-nav">
-                    <a href="projeto-template.html?id=${
-                      prevProject.id
-                    }" class="header-nav-link prev" data-aos="fade-right" aria-label="Projeto anterior: ${
-        prevProject.title
-      }">
-                        <i class="fas fa-arrow-left"></i><span>${
-                          prevProject.title
-                        }</span>
-                    </a>
-                    <div class="project-title-container">
-                        <h1 data-aos="fade-down">${project.title}</h1>
-                        <p data-aos="fade-up">${project.subtitle}</p>
-                    </div>
-                    <a href="projeto-template.html?id=${
-                      nextProject.id
-                    }" class="header-nav-link next" data-aos="fade-left" aria-label="Próximo projeto: ${
-        nextProject.title
-      }">
-                        <i class="fas fa-arrow-right"></i><span>${
-                          nextProject.title
-                        }</span>
-                    </a>
-                </div>
-                <img src="${
-                  project.heroImage
-                }" alt="Imagem principal do projeto ${
-        project.title
-      }" data-aos="zoom-out">
-            </section>
-            <div class="project-details">
-                <div class="project-description" data-aos="fade-right">
-                    <h2>O Desafio</h2><p>${project.challenge}</p>
-                    <h2>A Solução</h2><p>${project.solution}</p>
-                </div>
-                <aside class="project-meta" data-aos="fade-left">
-                    <h3>Detalhes do Projeto</h3>
-                    <div class="meta-item"><strong><i class="fas fa-user-tie"></i> Cliente</strong><span>${
-                      project.client
-                    }</span></div>
-                    <div class="meta-item"><strong><i class="fas fa-user-cog"></i> Meu Papel</strong><span>${
-                      project.myRole
-                    }</span></div>
-                    <div class="meta-item">
-                        <strong><i class="fas fa-cogs"></i> Tecnologias</strong>
-                        <div class="tech-tags">${project.technologies
-                          .map(
-                            (tech) => `<span class="tech-tag">${tech}</span>`
-                          )
-                          .join("")}</div>
-                    </div>
-                    ${
-                      project.liveLink && project.liveLink !== "#"
-                        ? `
-                    <div class="meta-item">
-                      <a href="${project.liveLink}" 
-                        target="_blank" 
-                        rel="noopener noreferre" 
-                        class="contact-button outline" 
-                        data-aos="fade-left">
-                      <i class="fas fa-external-link-alt"></i> Ver Projeto</a>
-                    </div>`
-                        : ""
-                    }
-                </aside>
+        <article class="case-study-card glass-effect" data-aos="fade-up">
+          <a href="projeto-template.html?id=${id}" class="case-study-media" aria-label="Ver detalhes do caso ${title}">
+            <span class="case-study-badge">${categoryLabel}</span>
+            <img src="${thumb}" data-fallback="${FALLBACK_IMAGE}" alt="Tela do sistema ${title}" loading="lazy">
+          </a>
+          <div class="case-study-body">
+            <h3>${title}</h3>
+            <p class="case-study-subtitle">${subtitle}</p>
+            <div class="psr-blocks">
+              <div class="psr-item problem">
+                <span class="psr-label">Problema</span>
+                <p>${problemText}</p>
+              </div>
+              <div class="psr-item solution">
+                <span class="psr-label">Solução</span>
+                <p>${solutionText}</p>
+              </div>
+              <div class="psr-item result">
+                <span class="psr-label">Resultado Prático</span>
+                <p>${resultText}</p>
+              </div>
             </div>
-            ${galleryHtml}`;
+            <div class="case-study-footer">
+              <a href="projeto-template.html?id=${id}" class="case-study-link">
+                Ver detalhes e telas <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cta-button secondary case-study-wa-btn">
+                <i class="fab fa-whatsapp"></i> Quero algo similar
+              </a>
+            </div>
+          </div>
+        </article>`;
+    },
+
+    createProjectCard(project) {
+      const id = sanitizeId(project.id);
+      const title = escapeHtml(project.title);
+      const subtitle = escapeHtml(project.subtitle);
+      const category = escapeHtml(project.category || "outros");
+      const categoryLabel = escapeHtml(project.categoryLabel || "Projeto");
+      const thumb = escapeHtml(sanitizeAssetPath(project.thumbnailImage));
+
+      return `
+        <a href="projeto-template.html?id=${id}" class="project-card" data-id="${id}" data-category="${category}">
+          <div class="project-card-image">
+            <span class="project-card-category">${categoryLabel}</span>
+            <img src="${thumb}" data-fallback="${FALLBACK_IMAGE}" alt="Prévia de ${title}" loading="lazy">
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>${title}</h3>
+              <p>${subtitle}</p>
+            </div>
+            <span class="project-card-cta">Ver estudo de caso <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>`;
+    },
+
+    createSingleProjectPage(project, prevProject, nextProject) {
+      const title = escapeHtml(project.title);
+      const subtitle = escapeHtml(project.subtitle);
+      const categoryLabel = escapeHtml(
+        project.categoryLabel || "Estudo de Caso"
+      );
+      const heroImage = escapeHtml(sanitizeAssetPath(project.heroImage));
+      const problemText = escapeHtml(
+        project.problem || project.challenge || ""
+      );
+      const solutionText = escapeHtml(project.solution || "");
+      const resultText = escapeHtml(
+        project.practicalResult ||
+          "Mais agilidade operacional, redução de retrabalho manual e centralização das informações."
+      );
+      const clientText = escapeHtml(project.client || "");
+      const roleText = escapeHtml(project.myRole || "");
+      const prevId = sanitizeId(prevProject.id);
+      const prevTitle = escapeHtml(prevProject.title);
+      const nextId = sanitizeId(nextProject.id);
+      const nextTitle = escapeHtml(nextProject.title);
+      const waHref = escapeHtml(
+        PortfolioApp.utils.buildProjectWaLink(project.title)
+      );
+      const safeLiveLink = sanitizeExternalUrl(project.liveLink);
+
+      let deliverablesHtml = "";
+      if (Array.isArray(project.deliverables) && project.deliverables.length > 0) {
+        deliverablesHtml = `
+          <div class="case-detail-card glass-effect">
+            <h2><i class="fas fa-check-circle" style="color: var(--primary-hover);"></i> O que foi implementado</h2>
+            <ul class="deliverables-list">
+              ${project.deliverables
+                .map((item) => `<li>${escapeHtml(item)}</li>`)
+                .join("")}
+            </ul>
+          </div>`;
+      }
+
+      let galleryHtml = "";
+      if (Array.isArray(project.galleryImages) && project.galleryImages.length > 0) {
+        galleryHtml = `
+          <section class="project-gallery" data-aos="fade-up">
+            <h2>Telas e Demonstração Visual</h2>
+            <p>Clique em qualquer imagem para ampliar a visualização.</p>
+            <div class="masonry-gallery">
+              ${project.galleryImages
+                .map((img, idx) => {
+                  const safeImg = escapeHtml(sanitizeAssetPath(img));
+                  return `
+                  <a href="${safeImg}" class="gallery-item">
+                    <img src="${safeImg}" data-fallback="${FALLBACK_IMAGE}" alt="Captura de tela ${idx + 1} — ${title}" loading="lazy">
+                  </a>`;
+                })
+                .join("")}
+            </div>
+          </section>`;
+      }
+
+      const techTagsHtml = Array.isArray(project.technologies)
+        ? project.technologies
+            .map((tech) => `<span class="tech-tag">${escapeHtml(tech)}</span>`)
+            .join("")
+        : "";
+
+      return `
+        <section class="project-hero">
+          <div class="project-header-nav">
+            <a href="projeto-template.html?id=${prevId}" class="header-nav-link prev" aria-label="Caso anterior: ${prevTitle}">
+              <i class="fas fa-arrow-left"></i><span>${prevTitle}</span>
+            </a>
+            <div class="project-title-container">
+              <span class="section-eyebrow">${categoryLabel}</span>
+              <h1>${title}</h1>
+              <p>${subtitle}</p>
+            </div>
+            <a href="projeto-template.html?id=${nextId}" class="header-nav-link next" aria-label="Próximo caso: ${nextTitle}">
+              <i class="fas fa-arrow-right"></i><span>${nextTitle}</span>
+            </a>
+          </div>
+          <div class="project-hero-image-wrap">
+            <img src="${heroImage}" data-fallback="${FALLBACK_IMAGE}" alt="Visão principal — ${title}">
+          </div>
+        </section>
+
+        <div class="project-details">
+          <div class="project-description">
+            <div class="case-detail-card glass-effect" style="border-left: 3px solid #f59e0b;">
+              <h2><i class="fas fa-exclamation-circle" style="color: #fbbf24;"></i> O Problema</h2>
+              <p>${problemText}</p>
+            </div>
+            <div class="case-detail-card glass-effect" style="border-left: 3px solid var(--primary-color);">
+              <h2><i class="fas fa-cogs" style="color: var(--primary-hover);"></i> A Solução Desenvolvida</h2>
+              <p>${solutionText}</p>
+            </div>
+            <div class="case-detail-card glass-effect" style="border-left: 3px solid var(--whatsapp-color);">
+              <h2><i class="fas fa-chart-line" style="color: #4ade80;"></i> Resultado Prático</h2>
+              <p>${resultText}</p>
+            </div>
+            ${deliverablesHtml}
+          </div>
+
+          <aside class="project-meta">
+            <h3>Resumo da Solução</h3>
+            <div class="meta-item">
+              <strong><i class="fas fa-building"></i> Contexto</strong>
+              <span>${clientText}</span>
+            </div>
+            <div class="meta-item">
+              <strong><i class="fas fa-user-check"></i> Escopo de Atuação</strong>
+              <span>${roleText}</span>
+            </div>
+            <div class="meta-item">
+              <strong><i class="fas fa-layer-group"></i> Base Tecnológica</strong>
+              <div class="tech-tags">
+                ${techTagsHtml}
+              </div>
+            </div>
+            <div class="meta-item" style="margin-top: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem;">
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cta-button whatsapp-primary" style="width: 100%;">
+                <i class="fab fa-whatsapp"></i> Solicitar solução parecida
+              </a>
+              <a href="projetos.html" class="cta-button secondary" style="width: 100%;">
+                <i class="fas fa-th-large"></i> Ver todos os casos
+              </a>
+              ${
+                safeLiveLink
+                  ? `<a href="${escapeHtml(safeLiveLink)}" target="_blank" rel="noopener noreferrer" class="cta-button secondary" style="width: 100%;">
+                      <i class="fas fa-external-link-alt"></i> Acessar demonstração
+                    </a>`
+                  : ""
+              }
+            </div>
+          </aside>
+        </div>
+
+        ${galleryHtml}
+
+        <section class="project-cta-box glass-effect" style="margin-left: auto; margin-right: auto;">
+          <h2>Sua empresa enfrenta um gargalo parecido?</h2>
+          <p>Converse diretamente comigo pelo WhatsApp para avaliarmos como automatizar ou estruturar essa rotina na sua operação.</p>
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cta-button whatsapp-primary">
+            <i class="fab fa-whatsapp"></i> Conversar no WhatsApp
+          </a>
+        </section>`;
     },
   },
 
-  // FUNÇÕES QUE "MONTAM" AS PÁGINAS
   pageLoaders: {
     homepage() {
-      const grid = PortfolioApp.elements.homepageGrid;
-      if (!grid) return;
+      const container = PortfolioApp.elements.homepageGrid;
+      if (!container) return;
 
-      // Embaralha os projetos para uma ordem aleatória a cada visita
-      const allProjects = PortfolioApp.utils.shuffleArray([
-        ...PortfolioApp.state.projects,
-      ]);
+      const featured = PortfolioApp.state.projects.filter((p) => p.featured);
+      const listToRender =
+        featured.length > 0 ? featured : PortfolioApp.state.projects.slice(0, 3);
 
-      if (allProjects.length < 3) return;
-
-      // --- EXIBIÇÃO INICIAL ---
-      // Pega os 3 primeiros projetos para a visualização inicial
-      let displayedProjects = allProjects.slice(0, 3);
-      // Cria uma fila com os projetos restantes
-      let projectQueue = allProjects.slice(3);
-
-      // Função para obter o próximo projeto disponível de forma segura
-      const getNextAvailableProject = () => {
-        // Se a fila acabar, reabasteça-a com a lista principal,
-        // excluindo os projetos que já estão em exibição.
-        if (projectQueue.length === 0) {
-          const displayedIds = displayedProjects.map((p) => p.id);
-          projectQueue = allProjects.filter(
-            (p) => !displayedIds.includes(p.id)
-          );
-          PortfolioApp.utils.shuffleArray(projectQueue); // Reembaralha para manter a aleatoriedade
-        }
-        // Retorna o próximo projeto da fila
-        return projectQueue.shift();
-      };
-
-      // Define o terceiro projeto como 'grande' para o layout inicial
-      if (displayedProjects.length === 3) {
-        displayedProjects[2].isLarge = true;
-      }
-
-      // Renderiza o grid inicial
-      grid.innerHTML = displayedProjects
-        .map((p) => PortfolioApp.templates.createProjectCard(p))
+      container.innerHTML = listToRender
+        .map((p) => PortfolioApp.templates.createFeaturedCaseCard(p))
         .join("");
-      AOS.refresh();
-
-      // --- LÓGICA DE ATUALIZAÇÃO DINÂMICA ---
-      let cardToUpdateIndex = 0; // Começa pelo primeiro card (índice 0)
-      const UPDATE_INTERVAL = 3000; // Intervalo para trocar UM card (em milissegundos)
-
-      const updateNextCard = () => {
-        const cardElements = grid.children;
-        if (cardElements.length === 0) return;
-
-        const cardToReplace = cardElements[cardToUpdateIndex];
-        const newProject = getNextAvailableProject();
-
-        if (!newProject) return;
-
-        // Atualiza o estado dos projetos em exibição
-        displayedProjects[cardToUpdateIndex] = newProject;
-
-        // O terceiro card (índice 2) sempre terá o estilo 'grande'
-        newProject.isLarge = cardToUpdateIndex === 2;
-
-        // --- Animação e Atualização do DOM ---
-        cardToReplace.style.opacity = 0;
-
-        setTimeout(() => {
-          // Atualiza o conteúdo do card
-          cardToReplace.innerHTML =
-            PortfolioApp.templates.createProjectCardContent(newProject);
-          // Atualiza o link
-          cardToReplace.href = `projeto-template.html?id=${newProject.id}`;
-          // Garante que a classe de layout seja aplicada corretamente
-          cardToReplace.classList.toggle("large-column", newProject.isLarge);
-
-          // Animação de entrada
-          cardToReplace.style.opacity = 1;
-        }, 500); // Espera a transição de fade-out
-
-        // Avança para o próximo card no próximo ciclo
-        cardToUpdateIndex = (cardToUpdateIndex + 1) % cardElements.length;
-      };
-
-      // Inicia o loop de atualização
-      setInterval(updateNextCard, UPDATE_INTERVAL);
+      PortfolioApp.utils.attachImageFallbacks(container);
     },
+
     allProjects() {
       const grid = PortfolioApp.elements.allProjectsGrid;
       if (!grid) return;
-      grid.innerHTML = PortfolioApp.state.projects
-        .map((p) => PortfolioApp.templates.createProjectCard(p, -1))
-        .join("");
+
+      const renderFiltered = (filter) => {
+        const items =
+          filter === "all"
+            ? PortfolioApp.state.projects
+            : PortfolioApp.state.projects.filter((p) => p.category === filter);
+
+        if (items.length === 0) {
+          grid.innerHTML = `<p class="projects-empty-state">Nenhum projeto encontrado nesta categoria no momento.</p>`;
+          return;
+        }
+
+        grid.innerHTML = items
+          .map((p) => PortfolioApp.templates.createProjectCard(p))
+          .join("");
+        PortfolioApp.utils.attachImageFallbacks(grid);
+      };
+
+      renderFiltered("all");
+
+      if (PortfolioApp.elements.filterButtons) {
+        PortfolioApp.elements.filterButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            PortfolioApp.elements.filterButtons.forEach((b) =>
+              b.classList.remove("active")
+            );
+            btn.classList.add("active");
+            renderFiltered(btn.dataset.filter || "all");
+          });
+        });
+      }
     },
+
     singleProject() {
       const content = PortfolioApp.elements.caseStudyContent;
-      const params = new URLSearchParams(window.location.search);
-      const projectId = params.get("id");
-      if (!content || !projectId) return;
+      if (!content) return;
 
+      const params = new URLSearchParams(window.location.search);
+      const projectId = sanitizeId(params.get("id"));
       const projects = PortfolioApp.state.projects;
-      const currentIndex = projects.findIndex((p) => p.id === projectId);
-      if (currentIndex === -1) {
-        content.innerHTML = "<p>Projeto não encontrado.</p>";
-        return;
-      }
+
+      if (projects.length === 0) return;
+
+      let currentIndex = projects.findIndex((p) => p.id === projectId);
+      if (currentIndex === -1) currentIndex = 0;
 
       const project = projects[currentIndex];
       const prevProject =
         projects[(currentIndex - 1 + projects.length) % projects.length];
       const nextProject = projects[(currentIndex + 1) % projects.length];
 
-      document.title = `${project.title} | Christian Oliveira`;
+      document.title = `${project.title} | Christian Oliveira — Soluções para Empresas`;
       content.innerHTML = PortfolioApp.templates.createSingleProjectPage(
         project,
         prevProject,
         nextProject
       );
+      PortfolioApp.utils.attachImageFallbacks(content);
+
+      if (
+        typeof window.SimpleLightbox !== "undefined" &&
+        document.querySelectorAll(".masonry-gallery a").length > 0
+      ) {
+        new window.SimpleLightbox(".masonry-gallery a", {
+          captions: false,
+        });
+      }
     },
   },
 
-  // FUNÇÃO DE INICIALIZAÇÃO
   async init() {
     this.state.projects = await this.utils.fetchProjects();
     this.pageLoaders.homepage();
     this.pageLoaders.allProjects();
     this.pageLoaders.singleProject();
 
-    if (window.AOS) {
+    if (typeof window.AOS !== "undefined") {
       AOS.refreshHard();
-    } else {
-      AOS.init();
     }
   },
 };

@@ -1,30 +1,43 @@
-/* Redesign do Rodapé */
 .footer {
-  padding: 4rem 2rem 2rem;
+  padding: 4.5rem 2rem 2rem;
   font-size: 0.9rem;
-  z-index: 100;
+  position: relative;
+  z-index: 2;
   width: 100%;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background: rgba(18, 18, 18, 0.92);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .footer-grid {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.1fr 0.7fr;
+  gap: 2.5rem;
   max-width: var(--container-width);
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 3rem;
+  margin: 0 auto 3rem auto;
+}
+
+.footer-column.brand .logo img {
+  height: 52px;
 }
 
 .footer-column.brand p {
   margin-top: 1rem;
   color: var(--secondary-text-color);
-  max-width: 300px;
+  max-width: 310px;
+  line-height: 1.6;
+}
+
+.footer-commercial-badges {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--muted-text-color);
 }
 
 .footer-column h4 {
-  font-size: 1.1rem;
+  font-size: 1rem;
   margin-bottom: 1rem;
   color: var(--text-color);
 }
@@ -34,34 +47,52 @@
 }
 
 .footer-column ul li {
-  margin-bottom: 0.7rem;
-  line-height: 1.6;
+  margin-bottom: 0.65rem;
+  line-height: 1.5;
+  color: var(--secondary-text-color);
 }
 
-.footer-column a,
-.footer-column li {
+.footer-column a {
   text-decoration: none;
   color: var(--secondary-text-color);
-  max-width: 220px;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 .footer-column a:hover {
-  color: var(--primary-color);
+  color: var(--primary-hover);
 }
 
 .social-links-footer {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.15rem;
 }
 
 .social-links-footer a {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
+  color: var(--secondary-text-color);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.social-links-footer a:hover {
+  transform: translateY(-2px);
+  color: var(--primary-hover);
 }
 
 .footer-bottom {
-  text-align: center;
-  padding-top: 2rem;
-  border-top: 1px solid var(--bg-color);
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   color: var(--secondary-text-color);
+  font-size: 0.85rem;
+}
+
+.footer-note {
+  color: var(--muted-text-color);
+  font-size: 0.82rem;
 }

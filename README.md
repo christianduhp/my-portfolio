@@ -1,39 +1,33 @@
-# Portfólio Pessoal | Christian Oliveira
+# Christian Oliveira | Sistemas Sob Medida, Automação e Integrações
 
-Bem-vindo ao repositório do meu portfólio pessoal. Este projeto foi desenvolvido para ser meu cartão de visitas digital, um espaço centralizado para apresentar minha jornada profissional, competências técnicas e os projetos nos quais trabalhei.
+Portfólio profissional e vitrine de soluções tecnológicas desenvolvidas por **Christian Oliveira** para empresas — com foco em sistemas web personalizados, automação de processos operacionais e integrações entre ferramentas.
 
-### ✨ [**Veja o site no ar**](https://christianduhp.github.io/my-portfolio/)
-
-![Prévia do Portfólio](https://github.com/user-attachments/assets/ac7cf5c9-1c44-458c-a018-9fbb1f77a15a)
+### ✨ [**Acesse o site no ar**](https://christianduhp.github.io/my-portfolio/)
 
 ## Sobre o projeto
 
-Este portfólio foi cuidadosamente criado com HTML, CSS e JavaScript puros para ser leve, rápido e totalmente responsivo. O objetivo principal é oferecer uma experiência de usuário fluida e agradável. Os dados dos projetos são carregados dinamicamente a partir de um arquivo JSON, facilitando a manutenção e a adição de novos trabalhos.
+Desenvolvido com HTML5, CSS3 e JavaScript modular (ES6+), o site prioriza clareza, carregamento rápido, responsividade e uma experiência visual minimalista. Os casos de uso e sistemas apresentados são carregados dinamicamente a partir de `assets/data/projects.json`, com sanitização preventiva contra injeção de HTML e fallback seguro de mídia.
 
-## 🚀 Funcionalidades Principais
+## 🚀 Recursos Principais
 
-- **Design Responsivo:** Interface totalmente adaptável para desktops, tablets e smartphones.
-- **Carregamento Dinâmico de Projetos:** Os projetos são carregados a partir de um arquivo `projects.json`, tornando o site facilmente atualizável.
-- **Animações Interativas:**
-  - Efeito de partículas no fundo com **Particles.js**.
-  - Animações de scroll suaves com **AOS (Animate on Scroll)**.
-  - Efeito 3D de inclinação (`tilt`) nos cards com **Vanilla-tilt.js**.
-  - Texto com efeito de digitação na seção principal com **Typed.js**.
-- **Navegação Fluida:** Estrutura de _Single Page Application_ na página inicial com links que levam suavemente às seções.
-- **Páginas Detalhadas:** Uma página de template para exibir detalhes de cada projeto individualmente.
+- **Design Responsivo e Minimalista:** Estética escura de alto contraste adaptada para desktop, tablet e smartphone.
+- **Catálogo Dinâmico com Filtros:** Casos de uso organizados por categoria (`Automação & Documentos`, `Sistemas de Gestão`, `Sites & Integrações`, `Indicadores & Dados`).
+- **Páginas de Estudo de Caso:** Detalhamento de problema, solução desenvolvida, resultados práticos, entregas e galeria de telas.
+- **Animações Sutis e Acessíveis:**
+  - Partículas discretas em segundo plano com **Particles.js** e suporte a `prefers-reduced-motion`.
+  - Transições suaves ao rolar com **AOS (Animate on Scroll)**.
+  - Texto dinâmico na seção principal com **Typed.js**.
+- **Contato Direto via WhatsApp:** Links contextualizados e construtor rápido de mensagem sem atrito.
 
 ## 🛠️ Tecnologias Utilizadas
 
-Este projeto foi construído utilizando as seguintes tecnologias:
-
-- **HTML5**
-- **CSS3**
-- **JavaScript (ES6+)**
-- **Bibliotecas JavaScript:**
-  - [AOS (Animate on Scroll)](https://michalsnik.github.io/aos/)
+- **HTML5** & **CSS3** (arquitetura modular por seção)
+- **JavaScript (ES6+ Modules)**
+- **Bibliotecas:**
   - [Particles.js](https://vincentgarreau.com/particles.js/)
+  - [AOS (Animate on Scroll)](https://michalsnik.github.io/aos/)
   - [Typed.js](https://github.com/mattboldt/typed.js/)
-  - [Vanilla-tilt.js](https://micku7zu.github.io/vanilla-tilt.js/)
+  - [SimpleLightbox](https://simplelightbox.com/)
 
 ## 📜 Licença
 

@@ -1,13 +1,26 @@
 :root {
   --bg-color: #121212;
-  --surface-color: #1e1e1e;
-  --text-color: #eaeaea;
+  --bg-elevated: #18181b;
+  --surface-color: #1e1e22;
+  --surface-hover: #25252a;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(41, 116, 245, 0.45);
+  --text-color: #f2f2f5;
+  --secondary-text-color: #a1a1aa;
+  --muted-text-color: #71717a;
   --primary-color: rgb(41, 116, 245);
-  --secondary-btn-color: #6ba1ff;
-  --secondary-text-color: #8d8d92;
-  --font-heading: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --container-width: 1120px;
+  --primary-color-hex: #2974f5;
+  --primary-hover: #4789ff;
+  --whatsapp-color: #22c55e;
+  --whatsapp-hover: #16a34a;
+  --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --container-width: 1140px;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 980px;
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
@@ -21,13 +34,16 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  font-size: 16px;
 }
 
 body {
   font-family: var(--font-body);
   background-color: var(--bg-color);
   color: var(--text-color);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
@@ -48,18 +64,22 @@ h5,
 h6 {
   font-family: var(--font-heading);
   font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-color);
 }
 
-/* 2. Estilos do Header */
+/* Header & Navigation */
 .header {
   position: fixed;
   top: 0;
+  left: 0;
   width: 100%;
   z-index: 10000;
-  padding: 1rem 2rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  border: none !important;
-  box-shadow: none !important;
+  padding: 0.9rem 2rem;
+  background: rgba(18, 18, 18, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .navbar {
@@ -68,29 +88,62 @@ h6 {
   align-items: center;
   max-width: var(--container-width);
   margin: 0 auto;
+  gap: 1.5rem;
 }
 
 .logo {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
   color: var(--text-color);
-  margin: 0 1em;
+  flex-shrink: 0;
+}
+
+.logo img {
+  height: 44px;
+  width: auto;
 }
 
 .nav-menu {
   display: flex;
+  align-items: center;
   list-style: none;
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 .nav-menu a {
   text-decoration: none;
   color: var(--secondary-text-color);
-  transition: color 0.3s ease;
+  font-size: 0.925rem;
+  font-weight: 500;
+  transition: color 0.25s ease;
 }
 
-.nav-menu a:hover {
-  color: var(--primary-color);
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--text-color);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary-color);
+  color: #ffffff !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.nav-cta:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.nav-cta::after {
+  display: none !important;
 }

@@ -3,53 +3,109 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 80vh;
-  padding: 8rem 2rem 2rem;
+  min-height: 92vh;
+  padding: 9rem 2rem 5rem;
   text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-content {
   position: relative;
-  z-index: 10;
-  max-width: 800px;
+  z-index: 5;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--secondary-text-color);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.hero-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  box-shadow: 0 0 8px var(--primary-color);
 }
 
 .hero-title {
-  font-size: 4rem;
+  font-size: 3.6rem;
   line-height: 1.1;
-  margin-bottom: 1rem;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.35rem;
+}
+
+.hero-title .highlight {
+  color: var(--primary-hover);
 }
 
 .hero-subtitle {
-  font-size: 1.25rem;
+  font-size: 1.175rem;
   color: var(--secondary-text-color);
-  max-width: 600px;
-  margin: 0 auto 2rem auto;
+  max-width: 680px;
+  margin: 0 auto 1.25rem auto;
+  line-height: 1.65;
 }
 
-.cta-button {
-  display: inline-block;
-  background-color: var(--primary-color);
-  color: #121212;
-  padding: 1rem 2rem;
-  border-radius: 980px;
-  text-decoration: none;
+.hero-dynamic-line {
+  font-size: 0.95rem;
+  color: var(--text-color);
+  min-height: 1.6rem;
+  margin-bottom: 2.25rem;
+  opacity: 0.9;
+}
+
+.hero-dynamic-line i {
+  color: var(--primary-hover);
+  margin-right: 0.4rem;
+}
+
+.typing {
+  display: inline;
   font-weight: 500;
-  transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-.cta-button:hover {
-  transform: scale(1.05);
-  background-color: var(--secondary-btn-color);
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.75rem;
 }
 
-.cta-button.secondary:hover {
-  color: #121212;
+.hero-trust-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--secondary-text-color);
+  font-size: 0.875rem;
 }
 
-.cta-button.secondary:hover {
-  background-color: var(--primary-color);
-  color: #fff;
+.hero-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-trust-item i {
+  color: var(--primary-hover);
+  font-size: 0.9rem;
 }
 
 #particles-js {
@@ -59,4 +115,6 @@
   top: 0;
   left: 0;
   z-index: 0;
+  pointer-events: none;
+  opacity: 0.65;
 }

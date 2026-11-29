@@ -1,104 +1,158 @@
 .services-section,
 .projects-section,
 .about-section,
-.cta-final-section {
+.differentials-section,
+.process-section,
+.contact-section {
   padding: 6rem 2rem;
   max-width: var(--container-width);
   margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.section-header {
   text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3.5rem auto;
 }
 
-.cta-button.secondary {
-  background-color: transparent;
-  border: 1px solid var(--primary-color);
-  color: var(--primary-color);
-}
-
-.cta-button.secondary:hover {
-  background-color: var(--primary-color);
-  color: var(--bg-color);
-}
-
-.cta-button.secondary:hover i {
-  color: var(--bg-color);
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary-hover);
+  background: rgba(41, 116, 245, 0.12);
+  border: 1px solid rgba(41, 116, 245, 0.25);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
 }
 
 .section-title {
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
+  font-size: 2.45rem;
+  line-height: 1.15;
+  margin-bottom: 1rem;
 }
 
-@keyframes pulse {
+.section-subtitle {
+  font-size: 1.075rem;
+  color: var(--secondary-text-color);
+  line-height: 1.65;
+  margin: 0 auto;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  padding: 0.82rem 1.65rem;
+  min-height: 46px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  background-color: var(--primary-hover);
+  box-shadow: 0 12px 28px rgba(41, 116, 245, 0.28);
+}
+
+.cta-button.whatsapp-primary {
+  background-color: var(--whatsapp-color);
+  color: #09150d;
+}
+
+.cta-button.whatsapp-primary:hover {
+  background-color: #2cd46a;
+  box-shadow: 0 12px 28px rgba(34, 197, 94, 0.26);
+}
+
+.cta-button.secondary {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-color);
+}
+
+.cta-button.secondary:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.glass-effect {
+  background: rgba(26, 26, 30, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+}
+
+.header.glass-effect {
+  background: rgba(18, 18, 18, 0.84);
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+
+/* Floating WhatsApp Button */
+@keyframes pulse-wa {
   0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
   }
-
   70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    box-shadow: 0 0 0 14px rgba(34, 197, 94, 0);
   }
-
   100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
   }
 }
 
 .whatsapp-float {
   position: fixed;
-  width: 60px;
-  height: 60px;
-  bottom: 40px;
-  right: 40px;
+  width: 56px;
+  height: 56px;
+  bottom: 28px;
+  right: 28px;
   background-color: #25d366;
-  color: #fff;
-  border-radius: 50px;
-  text-align: center;
-  font-size: 30px;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
-  z-index: 10000;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 9990;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.3s ease;
+  transition: opacity 0.28s ease, visibility 0.28s ease, transform 0.28s ease,
+    background-color 0.25s ease;
   text-decoration: none;
-  animation: pulse 2s infinite;
+  animation: pulse-wa 2.4s infinite;
 }
 
 .whatsapp-float:hover {
-  transform: scale(1.1);
+  transform: scale(1.08);
+  background-color: #20bd5a;
 }
 
-.glass-effect {
-  background: rgba(25, 25, 25, 0.7);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.nav-menu a,
-.social-links-footer a {
-  transition: transform 0.3s ease, color 0.3s ease;
-}
-
-.nav-menu a:hover,
-.social-links-footer a:hover {
-  transform: translateY(-2px);
-  color: var(--primary-color);
-}
-
-.typing {
-  display: inline;
-}
-
-.nav-menu a {
+.nav-menu a:not(.nav-cta) {
   position: relative;
-  text-decoration: none;
 }
 
-.nav-menu a::after {
+.nav-menu a:not(.nav-cta)::after {
   content: "";
   position: absolute;
   width: 100%;
@@ -108,11 +162,11 @@
   background-color: var(--primary-color);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.nav-menu a.active::after,
-.nav-menu a:hover::after {
+.nav-menu a:not(.nav-cta).active::after,
+.nav-menu a:not(.nav-cta):hover::after {
   transform: scaleX(1);
   transform-origin: left;
 }
