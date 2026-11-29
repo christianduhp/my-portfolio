@@ -8,6 +8,11 @@
   text-align: left;
 }
 
+.contact-copy,
+.wa-helper-card {
+  min-width: 0;
+}
+
 .contact-copy {
   display: flex;
   flex-direction: column;
@@ -104,6 +109,10 @@
   border: 1px solid var(--border-subtle);
   background-color: var(--surface-color);
   color: var(--text-color);
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .contact-button:hover {

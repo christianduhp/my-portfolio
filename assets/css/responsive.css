@@ -38,7 +38,7 @@
   }
 
   .contact-wrapper {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
     padding: 2.25rem;
   }
@@ -117,21 +117,21 @@
     display: none;
   }
 
-  .nav-toggle:checked ~ .nav-toggle-label span {
+  .nav-toggle:checked~.nav-toggle-label span {
     background-color: transparent;
   }
 
-  .nav-toggle:checked ~ .nav-toggle-label span::before {
+  .nav-toggle:checked~.nav-toggle-label span::before {
     transform: rotate(45deg);
     top: 0;
   }
 
-  .nav-toggle:checked ~ .nav-toggle-label span::after {
+  .nav-toggle:checked~.nav-toggle-label span::after {
     transform: rotate(-45deg);
     top: 0;
   }
 
-  .nav-toggle:checked ~ .nav-menu {
+  .nav-toggle:checked~.nav-menu {
     right: 0;
   }
 }
@@ -252,8 +252,13 @@
   }
 
   .contact-wrapper {
-    padding: 1.65rem;
+    padding: 1.5rem 1.25rem;
     gap: 1.75rem;
+  }
+
+  .contact-button {
+    padding: 0.8rem 1rem;
+    font-size: 0.85rem;
   }
 
   .wa-helper-card {
