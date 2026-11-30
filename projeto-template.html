@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -20,10 +20,13 @@
         (function () {
             try {
                 var saved = localStorage.getItem("co-portfolio-theme");
-                if (saved === "light" || saved === "dark") {
-                    document.documentElement.setAttribute("data-theme", saved);
-                }
-            } catch (e) {}
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    saved === "dark" ? "dark" : "light"
+                );
+            } catch (e) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
         })();
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
@@ -37,13 +40,15 @@
     <header class="header">
         <nav class="navbar" aria-label="Menu principal">
             <a href="index.html" class="logo" aria-label="Christian Oliveira — Página Inicial">
-                <img src="assets/images/dark-bg/logo-name-light.svg" data-logo-variant="name" alt="Christian Oliveira" height="40">
+                <img src="assets/images/dark-bg/logo-name-light.svg" data-logo-variant="name" alt="Christian Oliveira"
+                    height="40">
             </a>
 
             <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Abrir menu de navegação">
 
             <div class="nav-controls">
-                <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Ativar modo claro" title="Ativar modo claro">
+                <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Ativar modo claro"
+                    title="Ativar modo claro">
                     <i class="fas fa-sun" aria-hidden="true"></i>
                 </button>
                 <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
@@ -73,7 +78,8 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="index.html" class="logo" aria-label="Christian Oliveira">
-                        <img src="assets/images/dark-bg/logo-full-light.svg" data-logo-variant="full" data-light-full-file="logo-full-dark.svg" alt="Christian Oliveira">
+                        <img src="assets/images/dark-bg/logo-full-light.svg" data-logo-variant="full"
+                            data-light-full-file="logo-full-dark.svg" alt="Christian Oliveira">
                     </a>
                     <p>Sistemas web personalizados, automação de rotinas operacionais e integrações para empresas.</p>
                 </div>

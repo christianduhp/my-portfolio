@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -43,10 +43,13 @@
         (function () {
             try {
                 var saved = localStorage.getItem("co-portfolio-theme");
-                if (saved === "light" || saved === "dark") {
-                    document.documentElement.setAttribute("data-theme", saved);
-                }
-            } catch (e) { }
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    saved === "dark" ? "dark" : "light"
+                );
+            } catch (e) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
         })();
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
@@ -148,7 +151,7 @@
                     <div class="hero-actions">
                         <a href="https://wa.me/5511975674377?text=Ol%C3%A1%2C%20Christian%21%20Encontrei%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20automa%C3%A7%C3%A3o%20de%20processos%20ou%20um%20sistema%20sob%20medida%20para%20a%20minha%20empresa."
                             target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Conversar sobre minha operação
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Quero uma solução personalizada
                         </a>
                         <a href="#projects" class="btn btn-ghost">
                             Ver sistemas reais
@@ -156,11 +159,12 @@
                     </div>
                 </div>
 
-              <!-- Palco Principal: Gestão de Pagamentos + Card Único Sobreposto -->
+                <!-- Palco Principal: Gestão de Pagamentos + Card Único Sobreposto -->
                 <div class="hero-showcase-wrap" aria-label="Sistema Gestão de Pagamentos e integrações conectadas">
                     <div class="hero-glow" aria-hidden="true"></div>
 
-                    <a href="projeto-template.html?id=gestao-pagamentos" class="hero-media-slot" aria-label="Explorar estudo de caso: Gestão de Pagamentos">
+                    <a href="projeto-template.html?id=gestao-pagamentos" class="hero-media-slot"
+                        aria-label="Explorar estudo de caso: Gestão de Pagamentos">
                         <div class="device-frame">
                             <div class="device-chrome" aria-hidden="true">
                                 <div class="device-dots">
@@ -169,12 +173,13 @@
                                 <span class="device-url">Gestão de Pagamentos · Conciliação &amp; Cobranças</span>
                             </div>
                             <div class="device-screen">
-                                <img src="assets/images/projects/gestao-pagamentos-2.webp" alt="Painel principal do sistema Gestão de Pagamentos" fetchpriority="high">
+                                <img src="assets/images/projects/gestao-pagamentos-2.webp"
+                                    alt="Painel principal do sistema Gestão de Pagamentos" fetchpriority="high">
                             </div>
                         </div>
                     </a>
 
-                   <!-- Card Único Sobreposto: Conexão & Integrações Reais -->
+                    <!-- Card Único Sobreposto: Conexão & Integrações Reais -->
                     <div class="hero-unified-card" aria-label="Integrações nativas em produção">
                         <div class="unified-card-head">
                             <div class="unified-card-status">
@@ -527,8 +532,8 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="index.html" class="logo" aria-label="Christian Oliveira">
-                        <img src="assets/images/dark-bg/logo-full-light.svg" data-logo-variant="full"
-                            data-light-full-file="logo-fulll-dark.svg" alt="Christian Oliveira">
+                        <img src="assets/images/light-bg/logo-full-dark.svg" data-logo-variant="full"
+                            data-light-full-file="logo-full-dark.svg" alt="Christian Oliveira">
                     </a>
                     <p>Sistemas web personalizados, automação de rotinas operacionais e integrações para empresas.</p>
                 </div>

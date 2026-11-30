@@ -3,7 +3,7 @@ const STORAGE_KEY = "co-portfolio-theme";
 export function getPreferredTheme() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved === "light" || saved === "dark") return saved;
-  return "dark";
+  return "light"; // Default to light theme if no preference is saved
 }
 
 function updateLogosForTheme(theme) {
