@@ -72,7 +72,7 @@
   gap: 0.75rem;
   padding: 1rem 1.2rem;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--subtle-card-fill);
   border: 1px solid var(--border-subtle);
   font-size: 0.875rem;
   color: var(--secondary-text-color);
@@ -80,7 +80,7 @@
 }
 
 .availability-note i {
-  color: var(--primary-hover);
+  color: var(--accent-text);
   margin-top: 0.2rem;
   flex-shrink: 0;
 }
@@ -117,7 +117,7 @@
 
 .contact-button:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: var(--border-strong);
 }
 
 .contact-button.whatsapp {
@@ -132,11 +132,11 @@
 }
 
 .contact-button.outline {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--subtle-fill);
 }
 
 .contact-button.outline:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--subtle-fill-hover);
 }
 
 /* Quick WhatsApp Context Helper (No Friction) */
@@ -146,7 +146,7 @@
   justify-content: space-between;
   padding: 2.25rem;
   border-radius: var(--radius-lg);
-  background: rgba(18, 18, 18, 0.65);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   height: 100%;
 }

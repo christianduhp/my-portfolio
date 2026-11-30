@@ -41,7 +41,7 @@
 }
 
 .header-nav-link:hover {
-  color: var(--primary-hover);
+  color: var(--accent-text);
 }
 
 .header-nav-link i {
@@ -131,7 +131,7 @@
   content: "✓";
   position: absolute;
   left: 0;
-  color: var(--whatsapp-color);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -164,7 +164,7 @@
 }
 
 .meta-item strong i {
-  color: var(--primary-hover);
+  color: var(--accent-text);
   font-size: 1rem;
   width: 18px;
   text-align: center;
@@ -229,4 +229,32 @@
   color: var(--secondary-text-color);
   max-width: 600px;
   margin: 0 auto 1.75rem;
+}
+
+.psr-detail {
+  border-left: 3px solid var(--border-strong);
+}
+
+.psr-detail.problem {
+  border-left-color: var(--muted-text-color);
+}
+
+.psr-detail.problem h2 i {
+  color: var(--secondary-text-color);
+}
+
+.psr-detail.solution {
+  border-left-color: var(--primary-color);
+}
+
+.psr-detail.solution h2 i {
+  color: var(--accent-text);
+}
+
+.psr-detail.result {
+  border-left-color: var(--accent-text);
+}
+
+.psr-detail.result h2 i {
+  color: var(--accent-text);
 }

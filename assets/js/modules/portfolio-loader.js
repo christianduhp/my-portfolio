@@ -1,5 +1,8 @@
 const WA_PHONE = "5511975674377";
-const FALLBACK_IMAGE = "assets/images/dark-bg/logo-name-light.svg";
+function getFallbackImage() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  return isLight ? "assets/images/light-bg/logo-name-dark.svg" : "assets/images/dark-bg/logo-name-light.svg";
+}
 
 function escapeHtml(value) {
   if (value === null || value === undefined) return "";
@@ -12,12 +15,12 @@ function escapeHtml(value) {
 }
 
 function sanitizeAssetPath(path) {
-  if (typeof path !== "string") return FALLBACK_IMAGE;
+  if (typeof path !== "string") return getFallbackImage();
   const trimmed = path.trim();
   if (/^assets\/[a-zA-Z0-9_./-]+$/.test(trimmed) && !trimmed.includes("..")) {
     return trimmed;
   }
-  return FALLBACK_IMAGE;
+  return getFallbackImage();
 }
 
 function sanitizeExternalUrl(url) {
@@ -78,7 +81,7 @@ const PortfolioApp = {
           () => {
             if (img.dataset.fallbackApplied) return;
             img.dataset.fallbackApplied = "true";
-            img.src = img.dataset.fallback || FALLBACK_IMAGE;
+            img.src = img.dataset.fallback || getFallbackImage();
             img.classList.add("is-fallback-image");
           },
           { once: true },
@@ -112,7 +115,7 @@ const PortfolioApp = {
         <article class="case-study-card glass-effect" data-aos="fade-up">
           <a href="projeto-template.html?id=${id}" class="case-study-media" aria-label="Ver detalhes do caso ${title}">
             <span class="case-study-badge">${categoryLabel}</span>
-            <img src="${thumb}" data-fallback="${FALLBACK_IMAGE}" alt="Tela do sistema ${title}" loading="lazy">
+            <img src="${thumb}" data-fallback="${getFallbackImage()}" alt="Tela do sistema ${title}" loading="lazy">
           </a>
           <div class="case-study-body">
             <h3>${title}</h3>
@@ -155,7 +158,7 @@ const PortfolioApp = {
         <a href="projeto-template.html?id=${id}" class="project-card" data-id="${id}" data-category="${category}">
           <div class="project-card-image">
             <span class="project-card-category">${categoryLabel}</span>
-            <img src="${thumb}" data-fallback="${FALLBACK_IMAGE}" alt="Prévia de ${title}" loading="lazy">
+            <img src="${thumb}" data-fallback="${getFallbackImage()}" alt="Prévia de ${title}" loading="lazy">
           </div>
           <div class="project-info">
             <div>
@@ -224,7 +227,7 @@ const PortfolioApp = {
                   const safeImg = escapeHtml(sanitizeAssetPath(img));
                   return `
                   <a href="${safeImg}" class="gallery-item">
-                    <img src="${safeImg}" data-fallback="${FALLBACK_IMAGE}" alt="Captura de tela ${idx + 1} - ${title}" loading="lazy">
+                    <img src="${safeImg}" data-fallback="${getFallbackImage()}" alt="Captura de tela ${idx + 1} - ${title}" loading="lazy">
                   </a>`;
                 })
                 .join("")}
@@ -254,22 +257,22 @@ const PortfolioApp = {
             </a>
           </div>
           <div class="project-hero-image-wrap">
-            <img src="${heroImage}" data-fallback="${FALLBACK_IMAGE}" alt="Visão principal - ${title}">
+            <img src="${heroImage}" data-fallback="${getFallbackImage()}" alt="Visão principal - ${title}">
           </div>
         </section>
 
         <div class="project-details">
           <div class="project-description">
-            <div class="case-detail-card glass-effect" style="border-left: 3px solid #f59e0b;">
-              <h2><i class="fas fa-exclamation-circle" style="color: #fbbf24;"></i> O Problema</h2>
+            <div class="case-detail-card glass-effect psr-detail problem">
+              <h2><i class="fas fa-exclamation-circle"></i> O Problema</h2>
               <p>${problemText}</p>
             </div>
-            <div class="case-detail-card glass-effect" style="border-left: 3px solid var(--primary-color);">
-              <h2><i class="fas fa-cogs" style="color: var(--primary-hover);"></i> A Solução Desenvolvida</h2>
+            <div class="case-detail-card glass-effect psr-detail solution">
+              <h2><i class="fas fa-cogs"></i> A Solução Desenvolvida</h2>
               <p>${solutionText}</p>
             </div>
-            <div class="case-detail-card glass-effect" style="border-left: 3px solid var(--whatsapp-color);">
-              <h2><i class="fas fa-chart-line" style="color: #4ade80;"></i> Resultado Prático</h2>
+            <div class="case-detail-card glass-effect psr-detail result">
+              <h2><i class="fas fa-chart-line"></i> Resultado Prático</h2>
               <p>${resultText}</p>
             </div>
             ${deliverablesHtml}

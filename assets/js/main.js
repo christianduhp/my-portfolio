@@ -1,3 +1,4 @@
+import { initThemeToggle } from "./modules/theme-toggle.js";
 import {
   initAnimations,
   initMagneticEffect,
@@ -12,6 +13,7 @@ import { initWhatsAppBuilder } from "./modules/whatsapp-builder.js";
 import { initFloatingWhatsApp } from "./modules/floating-whatsapp.js";
 
 document.addEventListener("DOMContentLoaded", () => {
+  initThemeToggle();
   initAnimations();
   initMagneticEffect();
   initMobileNav();

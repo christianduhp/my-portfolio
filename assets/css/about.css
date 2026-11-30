@@ -50,14 +50,14 @@
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-color);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--subtle-fill);
   border: 1px solid var(--border-subtle);
   padding: 0.42rem 0.9rem;
   border-radius: var(--radius-pill);
 }
 
 .about-highlight-pill i {
-  color: var(--primary-hover);
+  color: var(--accent-text);
 }
 
 .about-links {

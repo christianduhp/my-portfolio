@@ -25,9 +25,9 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--primary-hover);
-  background: rgba(41, 116, 245, 0.12);
-  border: 1px solid rgba(41, 116, 245, 0.25);
+  color: var(--accent-text);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-soft-border);
   padding: 0.35rem 0.9rem;
   border-radius: var(--radius-pill);
   margin-bottom: 1rem;
@@ -67,7 +67,7 @@
 
 .cta-button:hover {
   transform: translateY(-2px);
-  background-color: var(--primary-hover);
+  background-color: var(--accent-text);
   box-shadow: 0 12px 28px rgba(41, 116, 245, 0.28);
 }
 
@@ -82,28 +82,28 @@
 }
 
 .cta-button.secondary {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--subtle-fill);
   border: 1px solid var(--border-subtle);
   color: var(--text-color);
 }
 
 .cta-button.secondary:hover {
-  background-color: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  background-color: var(--subtle-fill-hover);
+  border-color: var(--border-strong);
+  color: var(--text-color);
   box-shadow: none;
 }
 
 .glass-effect {
-  background: rgba(26, 26, 30, 0.72);
+  background: var(--glass-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow-card);
 }
 
 .header.glass-effect {
-  background: rgba(18, 18, 18, 0.84);
+  background: var(--header-bg);
   border: none;
   border-bottom: 1px solid var(--border-subtle);
   box-shadow: none;
