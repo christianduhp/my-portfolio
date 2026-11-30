@@ -13,7 +13,7 @@ function updateLogosForTheme(theme) {
   document.querySelectorAll("img[data-logo-variant]").forEach((img) => {
     const variant = img.dataset.logoVariant;
     if (!variant) return;
-    // Note: light-bg full file in repo is named logo-fulll-dark.svg (or logo-full-dark.svg if renamed)
+    // Note: light-bg full file in repo is named logo-full-dark.svg (or logo-full-dark.svg if renamed)
     const fileName =
       theme === "light" && variant === "full" && img.dataset.lightFullFile
         ? img.dataset.lightFullFile
