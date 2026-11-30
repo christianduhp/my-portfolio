@@ -1,8 +1,0 @@
-/* Complementary Technical Styles */
-.tech-badge-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.82rem;
-  color: var(--secondary-text-color);
-}

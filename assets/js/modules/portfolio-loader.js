@@ -1,7 +1,11 @@
 const WA_PHONE = "5511975674377";
+
 function getFallbackImage() {
-  const isLight = document.documentElement.getAttribute("data-theme") === "light";
-  return isLight ? "assets/images/light-bg/logo-name-dark.svg" : "assets/images/dark-bg/logo-name-light.svg";
+  const isLight =
+    document.documentElement.getAttribute("data-theme") === "light";
+  return isLight
+    ? "assets/images/light-bg/logo-name-dark.svg"
+    : "assets/images/dark-bg/logo-name-light.svg";
 }
 
 function escapeHtml(value) {
@@ -47,19 +51,21 @@ const PortfolioApp = {
     allProjectsGrid: document.getElementById("projects-grid-all"),
     caseStudyContent: document.getElementById("case-study-content"),
     filterButtons: document.querySelectorAll(".filter-btn"),
+    showcaseTabs: document.querySelectorAll(".showcase-tab"),
+    showcaseImg: document.getElementById("hero-showcase-img"),
+    showcaseUrl: document.getElementById("hero-showcase-url"),
+    showcaseSummary: document.getElementById("hero-showcase-summary"),
+    showcaseLink: document.getElementById("hero-showcase-link"),
   },
 
   state: {
     projects: [],
-    activeFilter: "all",
   },
 
   utils: {
     async fetchProjects() {
       try {
-        const response = await fetch(
-          `assets/data/projects.json?v=${new Date().getTime()}`,
-        );
+        const response = await fetch("assets/data/projects.json");
         if (!response.ok) throw new Error("Erro ao carregar casos de uso.");
         const data = await response.json();
         return Array.isArray(data) ? data : [];
@@ -68,11 +74,13 @@ const PortfolioApp = {
         return [];
       }
     },
+
     buildProjectWaLink(projectTitle) {
       const safeTitle = String(projectTitle || "").trim();
       const msg = `Olá, Christian! Encontrei seu site, vi o caso "${safeTitle}" e gostaria de entender como posso aplicar uma solução parecida na minha empresa.`;
       return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
     },
+
     attachImageFallbacks(root) {
       if (!root) return;
       root.querySelectorAll("img[data-fallback]").forEach((img) => {
@@ -84,88 +92,113 @@ const PortfolioApp = {
             img.src = img.dataset.fallback || getFallbackImage();
             img.classList.add("is-fallback-image");
           },
-          { once: true },
+          { once: true }
         );
+      });
+    },
+
+    detectPortraitScreens(root) {
+      if (!root) return;
+      root.querySelectorAll(".screen-shot img").forEach((img) => {
+        const applyOrientation = () => {
+          if (img.naturalHeight > img.naturalWidth * 1.15) {
+            const parent = img.closest(".screen-shot");
+            if (parent) parent.classList.add("is-portrait");
+          }
+        };
+        if (img.complete && img.naturalWidth > 0) {
+          applyOrientation();
+        } else {
+          img.addEventListener("load", applyOrientation, { once: true });
+        }
       });
     },
   },
 
   templates: {
-    createFeaturedCaseCard(project) {
+    createDeviceFrame(imgSrc, altText, urlLabel, loadingMode = "lazy") {
+      return `
+        <div class="device-frame">
+          <div class="device-chrome" aria-hidden="true">
+            <div class="device-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="device-url">${escapeHtml(urlLabel)}</span>
+          </div>
+          <div class="device-screen">
+            <img src="${escapeHtml(imgSrc)}" data-fallback="${getFallbackImage()}" alt="${escapeHtml(altText)}" loading="${loadingMode}">
+          </div>
+        </div>`;
+    },
+
+    createFeaturedCaseRow(project, index) {
       const id = sanitizeId(project.id);
       const title = escapeHtml(project.title);
       const subtitle = escapeHtml(project.subtitle);
       const categoryLabel = escapeHtml(
-        project.categoryLabel || "Solução Empresarial",
+        project.categoryLabel || "Solução Empresarial"
       );
-      const thumb = escapeHtml(sanitizeAssetPath(project.thumbnailImage));
-      const problemText = escapeHtml(
-        project.problem || project.challenge || "",
+      const thumb = sanitizeAssetPath(project.thumbnailImage);
+      const problemText = escapeHtml(project.problem || "");
+      const outcomeText = escapeHtml(
+        project.practicalResult || project.solution || ""
       );
-      const solutionText = escapeHtml(project.solution || "");
-      const resultText = escapeHtml(
-        project.practicalResult ||
-          "Mais agilidade operacional, redução de retrabalho manual e centralização das informações.",
-      );
-      const waHref = escapeHtml(
-        PortfolioApp.utils.buildProjectWaLink(project.title),
+      const reversedClass = index % 2 === 1 ? " is-reversed" : "";
+      const frameHtml = PortfolioApp.templates.createDeviceFrame(
+        thumb,
+        `Interface do sistema ${project.title}`,
+        project.title,
+        "lazy"
       );
 
       return `
-        <article class="case-study-card glass-effect" data-aos="fade-up">
-          <a href="projeto-template.html?id=${id}" class="case-study-media" aria-label="Ver detalhes do caso ${title}">
-            <span class="case-study-badge">${categoryLabel}</span>
-            <img src="${thumb}" data-fallback="${getFallbackImage()}" alt="Tela do sistema ${title}" loading="lazy">
+        <article class="case-row${reversedClass}" data-aos="fade-up">
+          <a href="projeto-template.html?id=${id}" class="case-row-media" aria-label="Explorar estudo de caso: ${title}">
+            ${frameHtml}
           </a>
-          <div class="case-study-body">
-            <h3>${title}</h3>
-            <p class="case-study-subtitle">${subtitle}</p>
-            <div class="psr-blocks">
-              <div class="psr-item problem">
-                <span class="psr-label">Problema</span>
-                <p>${problemText}</p>
+          <div class="case-row-copy">
+            <span class="case-row-kicker">${categoryLabel}</span>
+            <h3 class="case-row-title">${title}</h3>
+            <p class="case-row-subtitle">${subtitle}</p>
+            <dl class="case-facts">
+              <div class="case-fact">
+                <dt>Gargalo resolvido</dt>
+                <dd>${problemText}</dd>
               </div>
-              <div class="psr-item solution">
-                <span class="psr-label">Solução</span>
-                <p>${solutionText}</p>
+              <div class="case-fact is-outcome">
+                <dt>Impacto na rotina</dt>
+                <dd>${outcomeText}</dd>
               </div>
-              <div class="psr-item result">
-                <span class="psr-label">Resultado Prático</span>
-                <p>${resultText}</p>
-              </div>
-            </div>
-            <div class="case-study-footer">
-              <a href="projeto-template.html?id=${id}" class="case-study-link">
-                Ver detalhes e telas <i class="fas fa-arrow-right"></i>
-              </a>
-              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cta-button secondary case-study-wa-btn">
-                <i class="fab fa-whatsapp"></i> Quero algo similar
-              </a>
-            </div>
+            </dl>
+            <a href="projeto-template.html?id=${id}" class="text-link">
+              Explorar estudo de caso <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
           </div>
         </article>`;
     },
 
-    createProjectCard(project) {
+    createCatalogCard(project) {
       const id = sanitizeId(project.id);
       const title = escapeHtml(project.title);
       const subtitle = escapeHtml(project.subtitle);
       const category = escapeHtml(project.category || "outros");
       const categoryLabel = escapeHtml(project.categoryLabel || "Projeto");
-      const thumb = escapeHtml(sanitizeAssetPath(project.thumbnailImage));
+      const thumb = sanitizeAssetPath(project.thumbnailImage);
+      const frameHtml = PortfolioApp.templates.createDeviceFrame(
+        thumb,
+        `Prévia de ${project.title}`,
+        project.categoryLabel || project.title,
+        "lazy"
+      );
 
       return `
-        <a href="projeto-template.html?id=${id}" class="project-card" data-id="${id}" data-category="${category}">
-          <div class="project-card-image">
-            <span class="project-card-category">${categoryLabel}</span>
-            <img src="${thumb}" data-fallback="${getFallbackImage()}" alt="Prévia de ${title}" loading="lazy">
-          </div>
-          <div class="project-info">
-            <div>
-              <h3>${title}</h3>
-              <p>${subtitle}</p>
-            </div>
-            <span class="project-card-cta">Ver estudo de caso <i class="fas fa-arrow-right"></i></span>
+        <a href="projeto-template.html?id=${id}" class="catalog-card" data-id="${id}" data-category="${category}">
+          ${frameHtml}
+          <div class="catalog-card-body">
+            <span class="catalog-card-meta">${categoryLabel}</span>
+            <h3>${title}</h3>
+            <p>${subtitle}</p>
+            <span class="text-link">Ver estudo de caso <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>`;
     },
@@ -174,17 +207,12 @@ const PortfolioApp = {
       const title = escapeHtml(project.title);
       const subtitle = escapeHtml(project.subtitle);
       const categoryLabel = escapeHtml(
-        project.categoryLabel || "Estudo de Caso",
+        project.categoryLabel || "Estudo de Caso"
       );
-      const heroImage = escapeHtml(sanitizeAssetPath(project.heroImage));
-      const problemText = escapeHtml(
-        project.problem || project.challenge || "",
-      );
+      const heroImage = sanitizeAssetPath(project.heroImage);
+      const problemText = escapeHtml(project.problem || "");
       const solutionText = escapeHtml(project.solution || "");
-      const resultText = escapeHtml(
-        project.practicalResult ||
-          "Mais agilidade operacional, redução de retrabalho manual e centralização das informações.",
-      );
+      const resultText = escapeHtml(project.practicalResult || "");
       const clientText = escapeHtml(project.client || "");
       const roleText = escapeHtml(project.myRole || "");
       const prevId = sanitizeId(prevProject.id);
@@ -192,9 +220,16 @@ const PortfolioApp = {
       const nextId = sanitizeId(nextProject.id);
       const nextTitle = escapeHtml(nextProject.title);
       const waHref = escapeHtml(
-        PortfolioApp.utils.buildProjectWaLink(project.title),
+        PortfolioApp.utils.buildProjectWaLink(project.title)
       );
       const safeLiveLink = sanitizeExternalUrl(project.liveLink);
+
+      const heroFrame = PortfolioApp.templates.createDeviceFrame(
+        heroImage,
+        `Tela principal — ${project.title}`,
+        project.title,
+        "eager"
+      );
 
       let deliverablesHtml = "";
       if (
@@ -202,14 +237,11 @@ const PortfolioApp = {
         project.deliverables.length > 0
       ) {
         deliverablesHtml = `
-          <div class="case-detail-card glass-effect">
-            <h2><i class="fas fa-check-circle" style="color: var(--primary-hover);"></i> O que foi implementado</h2>
-            <ul class="deliverables-list">
-              ${project.deliverables
-                .map((item) => `<li>${escapeHtml(item)}</li>`)
-                .join("")}
-            </ul>
-          </div>`;
+          <ul class="deliverables-clean">
+            ${project.deliverables
+              .map((item) => `<li>${escapeHtml(item)}</li>`)
+              .join("")}
+          </ul>`;
       }
 
       let galleryHtml = "";
@@ -218,110 +250,161 @@ const PortfolioApp = {
         project.galleryImages.length > 0
       ) {
         galleryHtml = `
-          <section class="project-gallery" data-aos="fade-up">
-            <h2>Telas e Demonstração Visual</h2>
-            <p>Clique em qualquer imagem para ampliar a visualização.</p>
-            <div class="masonry-gallery">
-              ${project.galleryImages
-                .map((img, idx) => {
-                  const safeImg = escapeHtml(sanitizeAssetPath(img));
-                  return `
-                  <a href="${safeImg}" class="gallery-item">
-                    <img src="${safeImg}" data-fallback="${getFallbackImage()}" alt="Captura de tela ${idx + 1} - ${title}" loading="lazy">
-                  </a>`;
-                })
-                .join("")}
+          <section class="case-gallery-section">
+            <div class="container">
+              <div class="case-gallery-header">
+                <h2>Telas do Sistema</h2>
+                <p>Toque em qualquer captura para ampliar em tela cheia.</p>
+              </div>
+              <div class="screens-grid">
+                ${project.galleryImages
+                  .map((img, idx) => {
+                    const safeImg = escapeHtml(sanitizeAssetPath(img));
+                    return `
+                    <a href="${safeImg}" class="screen-shot">
+                      <img src="${safeImg}" data-fallback="${getFallbackImage()}" alt="Tela ${idx + 1} — ${title}" loading="lazy">
+                    </a>`;
+                  })
+                  .join("")}
+              </div>
             </div>
           </section>`;
       }
 
       const techTagsHtml = Array.isArray(project.technologies)
         ? project.technologies
-            .map((tech) => `<span class="tech-tag">${escapeHtml(tech)}</span>`)
+            .map((tech) => `<span class="spec-tag">${escapeHtml(tech)}</span>`)
             .join("")
         : "";
 
       return `
-        <section class="project-hero">
-          <div class="project-header-nav">
-            <a href="projeto-template.html?id=${prevId}" class="header-nav-link prev" aria-label="Caso anterior: ${prevTitle}">
-              <i class="fas fa-arrow-left"></i><span>${prevTitle}</span>
-            </a>
-            <div class="project-title-container">
-              <span class="section-eyebrow">${categoryLabel}</span>
-              <h1>${title}</h1>
-              <p>${subtitle}</p>
-            </div>
-            <a href="projeto-template.html?id=${nextId}" class="header-nav-link next" aria-label="Próximo caso: ${nextTitle}">
-              <i class="fas fa-arrow-right"></i><span>${nextTitle}</span>
-            </a>
-          </div>
-          <div class="project-hero-image-wrap">
-            <img src="${heroImage}" data-fallback="${getFallbackImage()}" alt="Visão principal - ${title}">
-          </div>
-        </section>
-
-        <div class="project-details">
-          <div class="project-description">
-            <div class="case-detail-card glass-effect psr-detail problem">
-              <h2><i class="fas fa-exclamation-circle"></i> O Problema</h2>
-              <p>${problemText}</p>
-            </div>
-            <div class="case-detail-card glass-effect psr-detail solution">
-              <h2><i class="fas fa-cogs"></i> A Solução Desenvolvida</h2>
-              <p>${solutionText}</p>
-            </div>
-            <div class="case-detail-card glass-effect psr-detail result">
-              <h2><i class="fas fa-chart-line"></i> Resultado Prático</h2>
-              <p>${resultText}</p>
-            </div>
-            ${deliverablesHtml}
-          </div>
-
-          <aside class="project-meta">
-            <h3>Resumo da Solução</h3>
-            <div class="meta-item">
-              <strong><i class="fas fa-building"></i> Contexto</strong>
-              <span>${clientText}</span>
-            </div>
-            <div class="meta-item">
-              <strong><i class="fas fa-user-check"></i> Escopo de Atuação</strong>
-              <span>${roleText}</span>
-            </div>
-            <div class="meta-item">
-              <strong><i class="fas fa-layer-group"></i> Base Tecnológica</strong>
-              <div class="tech-tags">
-                ${techTagsHtml}
+        <section class="case-hero">
+          <div class="container">
+            <div class="case-topbar">
+              <a href="projetos.html" class="case-back">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> Todos os casos
+              </a>
+              <div class="case-pager">
+                <a href="projeto-template.html?id=${prevId}" class="case-pager-btn" title="Caso anterior: ${prevTitle}">
+                  <i class="fas fa-chevron-left" aria-hidden="true"></i> Anterior
+                </a>
+                <a href="projeto-template.html?id=${nextId}" class="case-pager-btn" title="Próximo caso: ${nextTitle}">
+                  Próximo <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </a>
               </div>
             </div>
-            <div class="meta-item" style="margin-top: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem;">
-              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cta-button whatsapp-primary" style="width: 100%;">
-                <i class="fab fa-whatsapp"></i> Solicitar solução parecida
-              </a>
-              <a href="projetos.html" class="cta-button secondary" style="width: 100%;">
-                <i class="fas fa-th-large"></i> Ver todos os casos
-              </a>
+
+            <div class="case-header-block">
+              <span class="eyebrow">${categoryLabel}</span>
+              <h1>${title}</h1>
+              <p>${subtitle}</p>
               ${
                 safeLiveLink
-                  ? `<a href="${escapeHtml(safeLiveLink)}" target="_blank" rel="noopener noreferrer" class="cta-button secondary" style="width: 100%;">
-                      <i class="fas fa-external-link-alt"></i> Acessar demonstração
-                    </a>`
+                  ? `<div class="case-header-actions">
+                      <a href="${escapeHtml(safeLiveLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i> Acessar demonstração
+                      </a>
+                    </div>`
                   : ""
               }
             </div>
-          </aside>
-        </div>
+
+            <div class="case-hero-stage">
+              ${heroFrame}
+            </div>
+          </div>
+        </section>
+
+        <section class="case-body-section">
+          <div class="container">
+            <div class="case-body-grid">
+              <div class="case-narrative">
+                <div class="narrative-block">
+                  <h2>O Desafio Operacional</h2>
+                  <p>${problemText}</p>
+                </div>
+
+                <div class="narrative-block">
+                  <h2>A Solução Estruturada</h2>
+                  <p>${solutionText}</p>
+                  ${deliverablesHtml}
+                </div>
+
+                <div class="narrative-block is-highlight">
+                  <h2>Impacto na Rotina</h2>
+                  <p>${resultText}</p>
+                </div>
+              </div>
+
+              <aside class="case-specs" aria-label="Resumo técnico do projeto">
+                <dl class="spec-row">
+                  <dt>Contexto</dt>
+                  <dd>${clientText}</dd>
+                </dl>
+                <dl class="spec-row">
+                  <dt>Atuação</dt>
+                  <dd>${roleText}</dd>
+                </dl>
+                <dl class="spec-row">
+                  <dt>Base Tecnológica</dt>
+                  <dd class="spec-tags">${techTagsHtml}</dd>
+                </dl>
+              </aside>
+            </div>
+          </div>
+        </section>
 
         ${galleryHtml}
 
-        <section class="project-cta-box glass-effect" style="margin-left: auto; margin-right: auto;">
-          <h2>Sua empresa enfrenta um gargalo parecido?</h2>
-          <p>Converse diretamente comigo pelo WhatsApp para avaliarmos como automatizar ou estruturar essa rotina na sua operação.</p>
-          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cta-button whatsapp-primary">
-            <i class="fab fa-whatsapp"></i> Conversar no WhatsApp
-          </a>
+        <section class="case-closing-cta">
+          <div class="container">
+            <h2>Sua operação enfrenta um gargalo parecido?</h2>
+            <p>Converse diretamente comigo pelo WhatsApp para avaliarmos como estruturar essa rotina na sua empresa.</p>
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Conversar sobre uma solução parecida
+            </a>
+          </div>
         </section>`;
     },
+  },
+
+  initHeroShowcase() {
+    const tabs = PortfolioApp.elements.showcaseTabs;
+    const imgEl = PortfolioApp.elements.showcaseImg;
+    if (!tabs || tabs.length === 0 || !imgEl) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = sanitizeId(tab.dataset.projectId);
+        const project = PortfolioApp.state.projects.find(
+          (p) => p.id === targetId
+        );
+        if (!project) return;
+
+        tabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+
+        imgEl.src = sanitizeAssetPath(project.thumbnailImage);
+        imgEl.alt = `Tela do sistema ${project.title}`;
+
+        if (PortfolioApp.elements.showcaseUrl) {
+          PortfolioApp.elements.showcaseUrl.textContent = project.title;
+        }
+        if (PortfolioApp.elements.showcaseSummary) {
+          PortfolioApp.elements.showcaseSummary.textContent =
+            project.practicalResult || project.subtitle;
+        }
+        if (PortfolioApp.elements.showcaseLink) {
+          PortfolioApp.elements.showcaseLink.href = `projeto-template.html?id=${sanitizeId(
+            project.id
+          )}`;
+        }
+      });
+    });
   },
 
   pageLoaders: {
@@ -336,7 +419,7 @@ const PortfolioApp = {
           : PortfolioApp.state.projects.slice(0, 3);
 
       container.innerHTML = listToRender
-        .map((p) => PortfolioApp.templates.createFeaturedCaseCard(p))
+        .map((p, idx) => PortfolioApp.templates.createFeaturedCaseRow(p, idx))
         .join("");
       PortfolioApp.utils.attachImageFallbacks(container);
     },
@@ -357,7 +440,7 @@ const PortfolioApp = {
         }
 
         grid.innerHTML = items
-          .map((p) => PortfolioApp.templates.createProjectCard(p))
+          .map((p) => PortfolioApp.templates.createCatalogCard(p))
           .join("");
         PortfolioApp.utils.attachImageFallbacks(grid);
       };
@@ -368,7 +451,7 @@ const PortfolioApp = {
         PortfolioApp.elements.filterButtons.forEach((btn) => {
           btn.addEventListener("click", () => {
             PortfolioApp.elements.filterButtons.forEach((b) =>
-              b.classList.remove("active"),
+              b.classList.remove("active")
             );
             btn.classList.add("active");
             renderFiltered(btn.dataset.filter || "all");
@@ -395,19 +478,20 @@ const PortfolioApp = {
         projects[(currentIndex - 1 + projects.length) % projects.length];
       const nextProject = projects[(currentIndex + 1) % projects.length];
 
-      document.title = `${project.title} | Christian Oliveira - Soluções para Empresas`;
+      document.title = `${project.title} | Christian Oliveira — Sistemas e Automação`;
       content.innerHTML = PortfolioApp.templates.createSingleProjectPage(
         project,
         prevProject,
-        nextProject,
+        nextProject
       );
       PortfolioApp.utils.attachImageFallbacks(content);
+      PortfolioApp.utils.detectPortraitScreens(content);
 
       if (
         typeof window.SimpleLightbox !== "undefined" &&
-        document.querySelectorAll(".masonry-gallery a").length > 0
+        document.querySelectorAll(".screens-grid a").length > 0
       ) {
-        new window.SimpleLightbox(".masonry-gallery a", {
+        new window.SimpleLightbox(".screens-grid a", {
           captions: false,
         });
       }
@@ -416,12 +500,13 @@ const PortfolioApp = {
 
   async init() {
     this.state.projects = await this.utils.fetchProjects();
+    this.initHeroShowcase();
     this.pageLoaders.homepage();
     this.pageLoaders.allProjects();
     this.pageLoaders.singleProject();
 
     if (typeof window.AOS !== "undefined") {
-      AOS.refreshHard();
+      window.AOS.refreshHard();
     }
   },
 };

@@ -1,221 +1,97 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — Christian Oliveira
+   ========================================================================== */
+
 :root {
-  --bg-color: #121212;
-  --bg-elevated: #18181b;
-  --surface-color: #1e1e22;
-  --surface-hover: #25252a;
-  --glass-bg: rgba(26, 26, 30, 0.72);
-  --header-bg: rgba(18, 18, 18, 0.84);
-  --footer-bg: rgba(18, 18, 18, 0.92);
-  --mobile-menu-bg: rgba(18, 18, 18, 0.98);
-  --overlay-badge-bg: rgba(18, 18, 18, 0.85);
-  --subtle-fill: rgba(255, 255, 255, 0.04);
-  --subtle-fill-hover: rgba(255, 255, 255, 0.09);
-  --subtle-card-fill: rgba(255, 255, 255, 0.025);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  /* Surfaces — Dark Mode (Default) */
+  --bg-base: #09090b;
+  --bg-band: #111114;
+  --surface-elevated: #16161a;
+  --surface-hover: #1e1e24;
+  --chrome-bg: #1c1c21;
+  --header-bg: rgba(9, 9, 11, 0.82);
+  --mobile-drawer-bg: rgba(9, 9, 11, 0.96);
+
+  /* Typography Colors */
+  --text-primary: #f5f5f7;
+  --text-secondary: #98989f;
+  --text-tertiary: #6e6e73;
+
+  /* Hairlines & Fills */
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --border-accent: rgba(41, 116, 245, 0.45);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.22);
-  --text-color: #f2f2f5;
-  --secondary-text-color: #a1a1aa;
-  --muted-text-color: #71717a;
-  --primary-color: rgb(41, 116, 245);
-  --primary-color-hex: #2974f5;
-  --primary-hover: #4789ff;
-  --primary-soft: rgba(41, 116, 245, 0.14);
-  --primary-soft-border: rgba(41, 116, 245, 0.28);
-  --accent-text: #6ba1ff;
-  --whatsapp-color: #22c55e;
-  --whatsapp-hover: #16a34a;
-  --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --container-width: 1140px;
-  --radius-sm: 0.625rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.25rem;
-  --radius-pill: 980px;
-  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --fill-subtle: rgba(255, 255, 255, 0.04);
+  --fill-subtle-hover: rgba(255, 255, 255, 0.08);
+
+  /* Accents & Conversion */
+  --accent: #2974f5;
+  --accent-hover: #4c8eff;
+  --accent-text: #2974f5;
+  --accent-soft: rgba(41, 116, 245, 0.12);
+  --wa-green: #22c55e;
+  --wa-green-hover: #16a34a;
+  --wa-ink: #052010;
+
+  /* Shadows */
+  --shadow-device: 0 24px 60px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.4);
+
+  /* Fluid Typography */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-hero: clamp(2.25rem, 5.1vw, 4.25rem);
+  --text-h2: clamp(1.75rem, 3.4vw, 2.85rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.65rem);
+  --text-lead: clamp(1rem, 1.35vw, 1.2rem);
+  --text-body: 0.975rem;
+  --text-small: 0.865rem;
+  --text-xs: 0.76rem;
+
+  /* Grid & Spacing */
+  --container-max: 1160px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --space-section: clamp(4.25rem, 8.5vw, 7.5rem);
+  --header-height: 68px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.22s var(--ease-apple);
+  --transition-smooth: 0.38s var(--ease-apple);
 }
 
 [data-theme="light"] {
-  --bg-color: #f8fafc;
-  --bg-elevated: #f1f5f9;
-  --surface-color: #ffffff;
-  --surface-hover: #f1f5f9;
-  --glass-bg: rgba(255, 255, 255, 0.88);
-  --header-bg: rgba(248, 250, 252, 0.88);
-  --footer-bg: #f1f5f9;
-  --mobile-menu-bg: rgba(248, 250, 252, 0.98);
-  --overlay-badge-bg: rgba(15, 23, 42, 0.82);
-  --subtle-fill: rgba(15, 23, 42, 0.04);
-  --subtle-fill-hover: rgba(15, 23, 42, 0.08);
-  --subtle-card-fill: rgba(15, 23, 42, 0.025);
-  --border-subtle: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.2);
-  --border-accent: rgba(41, 116, 245, 0.45);
-  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
-  --text-color: #0f172a;
-  --secondary-text-color: #475569;
-  --muted-text-color: #64748b;
-  --primary-color: rgb(41, 116, 245);
-  --primary-color-hex: #2974f5;
-  --primary-hover: #1d5fd6;
-  --primary-soft: rgba(41, 116, 245, 0.1);
-  --primary-soft-border: rgba(41, 116, 245, 0.24);
+  --bg-base: #fbfbfd;
+  --bg-band: #f2f2f7;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f7f7fa;
+  --chrome-bg: #ebebf0;
+  --header-bg: rgba(251, 251, 253, 0.84);
+  --mobile-drawer-bg: rgba(251, 251, 253, 0.97);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #515154;
+  --text-tertiary: #86868b;
+
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --border-accent: rgba(29, 95, 214, 0.4);
+  --fill-subtle: rgba(0, 0, 0, 0.035);
+  --fill-subtle-hover: rgba(0, 0, 0, 0.07);
+
+  --accent: #1d5fd6;
+  --accent-hover: #164cb0;
   --accent-text: #1d5fd6;
-}
+  --accent-soft: rgba(29, 95, 214, 0.08);
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-  font-size: 16px;
-}
-
-body {
-  font-family: var(--font-body);
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-img,
-picture,
-video,
-canvas,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--text-color);
-}
-
-/* Header & Navigation */
-.header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 10000;
-  padding: 0.85rem 2rem;
-  background: var(--header-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-subtle);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: var(--container-width);
-  margin: 0 auto;
-  gap: 1.25rem;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  color: var(--text-color);
-  flex-shrink: 0;
-}
-
-.logo img {
-  width: auto;
-}
-
-.nav-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-left: auto;
-}
-
-.theme-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--border-subtle);
-  background: var(--subtle-fill);
-  color: var(--text-color);
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: var(--transition-smooth);
-  flex-shrink: 0;
-}
-
-.theme-toggle-btn:hover {
-  background: var(--subtle-fill-hover);
-  border-color: var(--border-accent);
-  color: var(--accent-text);
-  transform: translateY(-1px);
-}
-
-.nav-menu {
-  display: flex;
-  align-items: center;
-  list-style: none;
-  gap: 1.5rem;
-}
-
-.nav-menu a {
-  text-decoration: none;
-  color: var(--secondary-text-color);
-  font-size: 0.92rem;
-  font-weight: 500;
-  transition: color 0.25s ease;
-}
-
-.nav-menu a:hover,
-.nav-menu a.active {
-  color: var(--text-color);
-}
-
-.nav-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1.15rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--primary-color);
-  color: #ffffff !important;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: var(--transition-smooth);
-  white-space: nowrap;
-}
-
-.nav-cta:hover {
-  background-color: var(--primary-hover);
-  transform: translateY(-1px);
-}
-
-.nav-cta::after {
-  display: none !important;
+  --shadow-device: 0 24px 56px -14px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.07);
+  --shadow-card: 0 10px 28px -8px rgba(15, 23, 42, 0.08);
+  --shadow-float: 0 10px 24px rgba(15, 23, 42, 0.16);
 }

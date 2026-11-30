@@ -3,29 +3,38 @@ export function initFloatingWhatsApp() {
   if (!floatBtn) return;
 
   const heroActions = document.querySelector(".hero-actions");
-  const mobileQuery = window.matchMedia("(max-width: 768px)");
+  const contactSection = document.getElementById("contact");
+  let contactInView = false;
 
   const updateVisibility = () => {
-    if (!mobileQuery.matches) {
-      floatBtn.classList.add("is-visible");
+    if (contactInView) {
+      floatBtn.classList.remove("is-visible");
       return;
     }
 
     if (heroActions) {
       const rect = heroActions.getBoundingClientRect();
-      // Exibe somente após os botões principais do Hero saírem da área visível superior
-      const passedHeroActions = rect.bottom < 80;
-      floatBtn.classList.toggle("is-visible", passedHeroActions);
+      const passedHero = rect.bottom < 70;
+      floatBtn.classList.toggle("is-visible", passedHero);
     } else {
-      floatBtn.classList.toggle("is-visible", window.scrollY > 240);
+      floatBtn.classList.toggle("is-visible", window.scrollY > 220);
     }
   };
 
-  window.addEventListener("scroll", updateVisibility, { passive: true });
-  window.addEventListener("resize", updateVisibility, { passive: true });
-  if (typeof mobileQuery.addEventListener === "function") {
-    mobileQuery.addEventListener("change", updateVisibility);
+  if (contactSection && "IntersectionObserver" in window) {
+    const contactObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          contactInView = entry.isIntersecting;
+          updateVisibility();
+        });
+      },
+      { threshold: 0.15 }
+    );
+    contactObserver.observe(contactSection);
   }
 
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  window.addEventListener("resize", updateVisibility, { passive: true });
   updateVisibility();
 }

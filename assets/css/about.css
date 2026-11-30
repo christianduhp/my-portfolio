@@ -1,71 +1,154 @@
-.about-card {
-  border-radius: var(--radius-lg);
-  padding: 3rem;
-}
+/* ==========================================================================
+   4. CREDIBILITY & METHOD
+   ========================================================================== */
 
-.about-grid {
+.about-layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 3.5rem;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
   align-items: center;
-  text-align: left;
 }
 
-.about-image img {
+@media (min-width: 860px) {
+  .about-layout {
+    grid-template-columns: 260px 1fr;
+    gap: 3.75rem;
+  }
+}
+
+.about-portrait {
+  max-width: 220px;
   border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-elevated);
+}
+
+@media (min-width: 860px) {
+  .about-portrait {
+    max-width: 260px;
+  }
+}
+
+.about-portrait img {
   width: 100%;
-  max-width: 280px;
-  margin: 0 auto;
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  height: auto;
+  object-fit: cover;
 }
 
-.about-text .section-eyebrow {
-  margin-bottom: 0.85rem;
+.about-bio h2 {
+  font-size: var(--text-h2);
+  line-height: 1.12;
+  margin-bottom: 1.1rem;
 }
 
-.about-text h2 {
-  font-size: 2.15rem;
-  margin-bottom: 1.25rem;
+.about-bio p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+  margin-bottom: 1rem;
+  max-width: 640px;
 }
 
-.about-paragraph {
-  font-size: 1.025rem;
-  color: var(--secondary-text-color);
-  line-height: 1.7;
-  margin-bottom: 1.15rem;
+.about-bio strong {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
-.about-highlights {
+.credentials-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
-  margin: 1.5rem 0 1.75rem;
+  gap: 0.6rem 1.35rem;
+  margin-top: 1.35rem;
+  font-size: var(--text-small);
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
-.about-highlight-pill {
+.credentials-row span {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-color);
-  background: var(--subtle-fill);
-  border: 1px solid var(--border-subtle);
-  padding: 0.42rem 0.9rem;
-  border-radius: var(--radius-pill);
 }
 
-.about-highlight-pill i {
+.credentials-row i {
   color: var(--accent-text);
+  font-size: 0.85rem;
 }
 
-.about-links {
+.method-strip {
+  margin-top: clamp(3rem, 6vw, 4.75rem);
+  padding-top: clamp(2.5rem, 5vw, 3.75rem);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.method-header {
+  margin-bottom: 2rem;
+}
+
+.method-header h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.method-header p {
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.method-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 820px) {
+  .method-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.method-step-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin-bottom: 0.5rem;
+}
+
+.method-step h4 {
+  font-size: 1.12rem;
+  margin-bottom: 0.45rem;
+}
+
+.method-step p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.tech-footnote {
+  margin-top: 2.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-hairline);
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
 }
 
-.text-italic {
-  font-style: italic;
+@media (min-width: 768px) {
+  .tech-footnote {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.tech-footnote strong {
+  color: var(--text-secondary);
+  font-weight: 600;
 }
