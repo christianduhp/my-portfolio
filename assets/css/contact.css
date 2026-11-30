@@ -5,14 +5,14 @@
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.75rem;
-  align-items: start;
+  gap: 2.5rem;
+  align-items: center;
 }
 
 @media (min-width: 920px) {
   .contact-grid {
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 4rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem;
   }
 }
 
@@ -27,40 +27,33 @@
   color: var(--text-secondary);
   line-height: 1.62;
   margin-bottom: 1.75rem;
+  max-width: 480px;
 }
 
-.contact-assurances {
-  list-style: none;
+.contact-meta-links {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-bottom: 2rem;
 }
 
-.contact-assurances li {
-  display: flex;
+.contact-meta-item {
+  display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  font-size: 0.94rem;
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a.contact-meta-item:hover {
   color: var(--text-primary);
 }
 
-.contact-assurances i {
-  color: var(--wa-green);
+.contact-meta-item i {
+  color: var(--accent-text);
   font-size: 0.9rem;
-}
-
-.contact-direct-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-@media (min-width: 560px) {
-  .contact-direct-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+  width: 16px;
 }
 
 .wa-composer {
@@ -68,11 +61,12 @@
   border-radius: var(--radius-lg);
   background: var(--surface-elevated);
   border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
 }
 
 .wa-composer h3 {
-  font-size: 1.22rem;
-  margin-bottom: 0.4rem;
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
 }
 
 .wa-composer > p {
@@ -83,7 +77,7 @@
 }
 
 .field-group {
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.05rem;
 }
 
 .field-group label {
@@ -92,6 +86,11 @@
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 0.4rem;
+}
+
+.optional-tag {
+  font-weight: 400;
+  color: var(--text-tertiary);
 }
 
 .field-group input,
@@ -112,7 +111,7 @@
 }
 
 .field-group textarea {
-  min-height: 104px;
+  min-height: 96px;
   resize: vertical;
   line-height: 1.5;
 }
@@ -127,4 +126,3 @@
   width: 100%;
   margin-top: 0.35rem;
 }
-

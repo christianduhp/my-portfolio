@@ -51,11 +51,6 @@ const PortfolioApp = {
     allProjectsGrid: document.getElementById("projects-grid-all"),
     caseStudyContent: document.getElementById("case-study-content"),
     filterButtons: document.querySelectorAll(".filter-btn"),
-    showcaseTabs: document.querySelectorAll(".showcase-tab"),
-    showcaseImg: document.getElementById("hero-showcase-img"),
-    showcaseUrl: document.getElementById("hero-showcase-url"),
-    showcaseSummary: document.getElementById("hero-showcase-summary"),
-    showcaseLink: document.getElementById("hero-showcase-link"),
   },
 
   state: {
@@ -131,20 +126,123 @@ const PortfolioApp = {
         </div>`;
     },
 
-    createFeaturedCaseRow(project, index) {
+    createPortalRhShowcase(project) {
       const id = sanitizeId(project.id);
       const title = escapeHtml(project.title);
-      const subtitle = escapeHtml(project.subtitle);
-      const categoryLabel = escapeHtml(
-        project.categoryLabel || "Solução Empresarial"
+      const desktopThumb = sanitizeAssetPath(project.thumbnailImage);
+      const mobileScreen1 = sanitizeAssetPath("assets/images/projects/portal-rh-1.webp");
+      const mobileScreen2 = sanitizeAssetPath("assets/images/projects/portal-rh-2.webp");
+      const desktopFrame = PortfolioApp.templates.createDeviceFrame(
+        desktopThumb,
+        `Painel administrativo do ${project.title}`,
+        "Portal RH · Visão Administrativa & Colaborador",
+        "lazy"
       );
+
+      return `
+        <article class="flagship-stage" data-aos="fade-up">
+          <div class="flagship-head">
+            <div class="flagship-head-copy">
+              <span class="product-kicker">Plataforma Interna · Leitura de PDF &amp; E-mail</span>
+              <h3 class="product-title">${title}</h3>
+              <p class="product-benefit">
+                Leitura automática de PDFs para organizar holerites e folhas de ponto por funcionário, com envio integrado por e-mail e acesso individual pelo computador ou celular.
+              </p>
+            </div>
+            <div class="flagship-cta">
+              <a href="projeto-template.html?id=${id}" class="text-link">
+                Conhecer o projeto <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <a href="projeto-template.html?id=${id}" class="hr-stage-media" aria-label="Explorar detalhes do ${title}">
+            <div class="hr-desktop-layer">
+              ${desktopFrame}
+            </div>
+            <div class="hr-phones-cluster" aria-hidden="true">
+              <div class="hr-phone-unit is-primary">
+                <img src="${escapeHtml(mobileScreen1)}" data-fallback="${getFallbackImage()}" alt="Acesso mobile — ${title}" loading="lazy">
+              </div>
+              <div class="hr-phone-unit is-secondary">
+                <img src="${escapeHtml(mobileScreen2)}" data-fallback="${getFallbackImage()}" alt="Consulta de recibos mobile — ${title}" loading="lazy">
+              </div>
+            </div>
+          </a>
+
+          <div class="hr-architecture-dock" aria-label="Automações e módulos do Portal RH">
+            <div class="hr-dock-header">
+              <span class="flow-pulse" aria-hidden="true"></span>
+              <span>Automação documental &amp; módulos integrados</span>
+            </div>
+
+            <!-- Camada 1: Motores Principais de Automação -->
+            <div class="hr-automation-highlights">
+              <div class="hr-auto-card">
+                <div class="hr-auto-icon is-pdf" aria-hidden="true">
+                  <i class="fas fa-file-pdf"></i>
+                </div>
+                <div class="hr-auto-copy">
+                  <strong>Leitura Automática de PDF</strong>
+                  <span>Identifica e organiza holerites e pontos por funcionário sem triagem manual</span>
+                </div>
+              </div>
+
+              <div class="hr-auto-card">
+                <div class="hr-auto-icon is-email" aria-hidden="true">
+                  <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <div class="hr-auto-copy">
+                  <strong>Integração com E-mail</strong>
+                  <span>Disparo automático de documentos e notificações para cada colaborador</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Camada 2: Módulos do Portal -->
+            <div class="hr-core-modules">
+              <div class="hr-core-item">
+                <div class="hr-core-head">
+                  <i class="fas fa-user-shield" aria-hidden="true"></i>
+                  <strong>Acesso Individual</strong>
+                </div>
+                <span>Login por colaborador</span>
+              </div>
+
+              <div class="hr-core-item">
+                <div class="hr-core-head">
+                  <i class="fas fa-file-invoice" aria-hidden="true"></i>
+                  <strong>Holerites &amp; Ponto</strong>
+                </div>
+                <span>Consulta por competência</span>
+              </div>
+
+              <div class="hr-core-item">
+                <div class="hr-core-head">
+                  <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                  <strong>Gestão de Férias</strong>
+                </div>
+                <span>Histórico e solicitações</span>
+              </div>
+
+              <div class="hr-core-item">
+                <div class="hr-core-head">
+                  <i class="fas fa-bullhorn" aria-hidden="true"></i>
+                  <strong>Comunicação</strong>
+                </div>
+                <span>Mural e chamados</span>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    },
+
+    createCentralAutomacaoShowcase(project) {
+      const id = sanitizeId(project.id);
+      const title = escapeHtml(project.title);
       const thumb = sanitizeAssetPath(project.thumbnailImage);
-      const problemText = escapeHtml(project.problem || "");
-      const outcomeText = escapeHtml(
-        project.practicalResult || project.solution || ""
-      );
-      const reversedClass = index % 2 === 1 ? " is-reversed" : "";
-      const frameHtml = PortfolioApp.templates.createDeviceFrame(
+      const secondaryThumb = sanitizeAssetPath("assets/images/projects/central-automacoes-1.webp");
+      const frame = PortfolioApp.templates.createDeviceFrame(
         thumb,
         `Interface do sistema ${project.title}`,
         project.title,
@@ -152,28 +250,23 @@ const PortfolioApp = {
       );
 
       return `
-        <article class="case-row${reversedClass}" data-aos="fade-up">
-          <a href="projeto-template.html?id=${id}" class="case-row-media" aria-label="Explorar estudo de caso: ${title}">
-            ${frameHtml}
-          </a>
-          <div class="case-row-copy">
-            <span class="case-row-kicker">${categoryLabel}</span>
-            <h3 class="case-row-title">${title}</h3>
-            <p class="case-row-subtitle">${subtitle}</p>
-            <dl class="case-facts">
-              <div class="case-fact">
-                <dt>Gargalo resolvido</dt>
-                <dd>${problemText}</dd>
-              </div>
-              <div class="case-fact is-outcome">
-                <dt>Impacto na rotina</dt>
-                <dd>${outcomeText}</dd>
-              </div>
-            </dl>
+        <article class="supporting-stage" data-aos="fade-up">
+          <div class="supporting-stage-copy">
+            <span class="product-kicker">Automação Documental</span>
+            <h3>${title}</h3>
+            <p>
+              Separação automática de holerites, folhas de ponto, XMLs de NF-e e envios recorrentes por e-mail sem triagem manual.
+            </p>
             <a href="projeto-template.html?id=${id}" class="text-link">
-              Explorar estudo de caso <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              Conhecer o projeto <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
+          <a href="projeto-template.html?id=${id}" class="supporting-stage-media has-inset" aria-label="Conhecer o projeto ${title}">
+            ${frame}
+            <div class="dual-secondary" aria-hidden="true">
+              <img src="${escapeHtml(secondaryThumb)}" data-fallback="${getFallbackImage()}" alt="Módulo de processamento — ${title}" loading="lazy">
+            </div>
+          </a>
         </article>`;
     },
 
@@ -277,6 +370,16 @@ const PortfolioApp = {
             .join("")
         : "";
 
+      const integrationsHtml =
+        Array.isArray(project.integrations) && project.integrations.length > 0
+          ? `<dl class="spec-row">
+              <dt>Integrações Conectadas</dt>
+              <dd class="spec-tags">${project.integrations
+                .map((item) => `<span class="spec-tag">${escapeHtml(item)}</span>`)
+                .join("")}</dd>
+            </dl>`
+          : "";
+
       return `
         <section class="case-hero">
           <div class="container">
@@ -345,6 +448,7 @@ const PortfolioApp = {
                   <dt>Atuação</dt>
                   <dd>${roleText}</dd>
                 </dl>
+                ${integrationsHtml}
                 <dl class="spec-row">
                   <dt>Base Tecnológica</dt>
                   <dd class="spec-tags">${techTagsHtml}</dd>
@@ -368,59 +472,33 @@ const PortfolioApp = {
     },
   },
 
-  initHeroShowcase() {
-    const tabs = PortfolioApp.elements.showcaseTabs;
-    const imgEl = PortfolioApp.elements.showcaseImg;
-    if (!tabs || tabs.length === 0 || !imgEl) return;
-
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const targetId = sanitizeId(tab.dataset.projectId);
-        const project = PortfolioApp.state.projects.find(
-          (p) => p.id === targetId
-        );
-        if (!project) return;
-
-        tabs.forEach((t) => {
-          t.classList.remove("active");
-          t.setAttribute("aria-selected", "false");
-        });
-        tab.classList.add("active");
-        tab.setAttribute("aria-selected", "true");
-
-        imgEl.src = sanitizeAssetPath(project.thumbnailImage);
-        imgEl.alt = `Tela do sistema ${project.title}`;
-
-        if (PortfolioApp.elements.showcaseUrl) {
-          PortfolioApp.elements.showcaseUrl.textContent = project.title;
-        }
-        if (PortfolioApp.elements.showcaseSummary) {
-          PortfolioApp.elements.showcaseSummary.textContent =
-            project.practicalResult || project.subtitle;
-        }
-        if (PortfolioApp.elements.showcaseLink) {
-          PortfolioApp.elements.showcaseLink.href = `projeto-template.html?id=${sanitizeId(
-            project.id
-          )}`;
-        }
-      });
-    });
-  },
-
   pageLoaders: {
     homepage() {
       const container = PortfolioApp.elements.homepageGrid;
       if (!container) return;
 
-      const featured = PortfolioApp.state.projects.filter((p) => p.featured);
-      const listToRender =
-        featured.length > 0
-          ? featured
-          : PortfolioApp.state.projects.slice(0, 3);
+      const portalRh = PortfolioApp.state.projects.find(
+        (p) => p.id === "portal-rh"
+      );
+      const centralAutomacoes = PortfolioApp.state.projects.find(
+        (p) => p.id === "central-automacoes"
+      );
+      const gestaoPagamentos = PortfolioApp.state.projects.find(
+        (p) => p.id === "gestao-pagamentos"
+      );
 
-      container.innerHTML = listToRender
-        .map((p, idx) => PortfolioApp.templates.createFeaturedCaseRow(p, idx))
-        .join("");
+      const blocks = [];
+      if (portalRh) {
+        blocks.push(PortfolioApp.templates.createPortalRhShowcase(portalRh));
+      }
+      if (centralAutomacoes) {
+        blocks.push(
+          PortfolioApp.templates.createCentralAutomacaoShowcase(centralAutomacoes)
+        );
+      }
+
+
+      container.innerHTML = blocks.join("");
       PortfolioApp.utils.attachImageFallbacks(container);
     },
 
@@ -500,7 +578,6 @@ const PortfolioApp = {
 
   async init() {
     this.state.projects = await this.utils.fetchProjects();
-    this.initHeroShowcase();
     this.pageLoaders.homepage();
     this.pageLoaders.allProjects();
     this.pageLoaders.singleProject();
