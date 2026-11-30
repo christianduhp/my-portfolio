@@ -1,5 +1,5 @@
 const WA_PHONE = "5511975674377";
-const FALLBACK_IMAGE = "assets/images/logo-white.svg";
+const FALLBACK_IMAGE = "assets/images/dark-bg/logo-name-light.svg";
 
 function escapeHtml(value) {
   if (value === null || value === undefined) return "";
