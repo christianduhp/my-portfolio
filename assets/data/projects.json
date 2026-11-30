@@ -29,7 +29,8 @@
     ],
     "galleryImages": [
       "assets/images/projects/central-automacoes.webp",
-      "assets/images/projects/central-automacoes-1.webp"
+      "assets/images/projects/central-automacoes-1.webp",
+      "assets/images/projects/central-automacoes-2.webp"
     ]
   },
   {
@@ -40,7 +41,7 @@
     "categoryLabel": "Sistemas de Gestão",
     "featured": true,
     "thumbnailImage": "assets/images/projects/gestao-pagamentos.webp",
-    "heroImage": "assets/images/projects/gestao-pagamentos.webp",
+    "heroImage": "assets/images/projects/gestao-pagamentos-4.webp",
     "client": "Operação Comercial e Financeira",
     "myRole": "Arquitetura e Desenvolvimento Full-Stack",
     "technologies": [
@@ -62,7 +63,11 @@
     ],
     "galleryImages": [
       "assets/images/projects/gestao-pagamentos.webp",
-      "assets/images/projects/gestao-pagamentos-1.webp"
+      "assets/images/projects/gestao-pagamentos-1.webp",
+      "assets/images/projects/gestao-pagamentos-2.webp",
+      "assets/images/projects/gestao-pagamentos-3.webp",
+      "assets/images/projects/gestao-pagamentos-4.webp"
+      
     ]
   },
   {
