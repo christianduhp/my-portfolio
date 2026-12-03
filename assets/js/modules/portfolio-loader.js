@@ -130,8 +130,8 @@ const PortfolioApp = {
       const id = sanitizeId(project.id);
       const title = escapeHtml(project.title);
       const desktopThumb = sanitizeAssetPath(project.thumbnailImage);
-      const mobileScreen1 = sanitizeAssetPath("assets/images/projects/portal-rh-1.webp");
-      const mobileScreen2 = sanitizeAssetPath("assets/images/projects/portal-rh-2.webp");
+      const mobilePrimary = sanitizeAssetPath("assets/images/projects/portal-rh-2.webp");
+      const mobileSecondary = sanitizeAssetPath("assets/images/projects/portal-rh-1.webp");
       const desktopFrame = PortfolioApp.templates.createDeviceFrame(
         desktopThumb,
         `Painel administrativo do ${project.title}`,
@@ -146,11 +146,11 @@ const PortfolioApp = {
               <span class="product-kicker">Plataforma Interna · Leitura de PDF &amp; E-mail</span>
               <h3 class="product-title">${title}</h3>
               <p class="product-benefit">
-                Leitura automática de PDFs para organizar holerites e folhas de ponto por funcionário, com envio integrado por e-mail e acesso individual pelo computador ou celular.
+                Centralize holerites, folhas de ponto, férias e comunicados em um único portal web e mobile, eliminando entregas manuais e dúvidas recorrentes da equipe.
               </p>
             </div>
             <div class="flagship-cta">
-              <a href="projeto-template.html?id=${id}" class="text-link">
+              <a href="projeto-template.html?id=${id}" class="btn btn-ghost flagship-btn">
                 Conhecer o projeto <i class="fas fa-arrow-right" aria-hidden="true"></i>
               </a>
             </div>
@@ -162,10 +162,10 @@ const PortfolioApp = {
             </div>
             <div class="hr-phones-cluster" aria-hidden="true">
               <div class="hr-phone-unit is-primary">
-                <img src="${escapeHtml(mobileScreen1)}" data-fallback="${getFallbackImage()}" alt="Acesso mobile — ${title}" loading="lazy">
+                <img src="${escapeHtml(mobilePrimary)}" data-fallback="${getFallbackImage()}" alt="Consulta de recibos mobile — ${title}" loading="lazy">
               </div>
               <div class="hr-phone-unit is-secondary">
-                <img src="${escapeHtml(mobileScreen2)}" data-fallback="${getFallbackImage()}" alt="Consulta de recibos mobile — ${title}" loading="lazy">
+                <img src="${escapeHtml(mobileSecondary)}" data-fallback="${getFallbackImage()}" alt="Acesso mobile — ${title}" loading="lazy">
               </div>
             </div>
           </a>
@@ -184,7 +184,7 @@ const PortfolioApp = {
                 </div>
                 <div class="hr-auto-copy">
                   <strong>Leitura Automática de PDF</strong>
-                  <span>Identifica e organiza holerites e pontos por funcionário sem triagem manual</span>
+                  <span>Separa e vincula holerites e espelhos de ponto por colaborador sem triagem manual</span>
                 </div>
               </div>
 
@@ -194,19 +194,19 @@ const PortfolioApp = {
                 </div>
                 <div class="hr-auto-copy">
                   <strong>Integração com E-mail</strong>
-                  <span>Disparo automático de documentos e notificações para cada colaborador</span>
+                  <span>Notifica colaboradores e dispara comprovantes automaticamente a cada fechamento</span>
                 </div>
               </div>
             </div>
 
-            <!-- Camada 2: Módulos do Portal -->
+            <!-- Camada 2: Módulos do Portal (faixa limpa sem borda de card) -->
             <div class="hr-core-modules">
               <div class="hr-core-item">
                 <div class="hr-core-head">
                   <i class="fas fa-user-shield" aria-hidden="true"></i>
                   <strong>Acesso Individual</strong>
                 </div>
-                <span>Login por colaborador</span>
+                <span>Login autenticado por colaborador</span>
               </div>
 
               <div class="hr-core-item">
@@ -214,7 +214,7 @@ const PortfolioApp = {
                   <i class="fas fa-file-invoice" aria-hidden="true"></i>
                   <strong>Holerites &amp; Ponto</strong>
                 </div>
-                <span>Consulta por competência</span>
+                <span>Consulta e download por competência</span>
               </div>
 
               <div class="hr-core-item">
@@ -222,7 +222,7 @@ const PortfolioApp = {
                   <i class="fas fa-calendar-check" aria-hidden="true"></i>
                   <strong>Gestão de Férias</strong>
                 </div>
-                <span>Histórico e solicitações</span>
+                <span>Saldo, histórico e solicitações</span>
               </div>
 
               <div class="hr-core-item">
@@ -230,7 +230,7 @@ const PortfolioApp = {
                   <i class="fas fa-bullhorn" aria-hidden="true"></i>
                   <strong>Comunicação</strong>
                 </div>
-                <span>Mural e chamados</span>
+                <span>Mural de avisos e chamados internos</span>
               </div>
             </div>
           </div>
@@ -240,33 +240,93 @@ const PortfolioApp = {
     createCentralAutomacaoShowcase(project) {
       const id = sanitizeId(project.id);
       const title = escapeHtml(project.title);
+      const subtitle = escapeHtml(
+        project.subtitle ||
+          "Automatiza rotinas financeiras e documentais, do processamento de arquivos ao envio e acompanhamento das operações."
+      );
       const thumb = sanitizeAssetPath(project.thumbnailImage);
-      const secondaryThumb = sanitizeAssetPath("assets/images/projects/central-automacoes-1.webp");
+      const secondaryThumb = sanitizeAssetPath(
+        "assets/images/projects/central-automacoes-3.webp"
+      );
       const frame = PortfolioApp.templates.createDeviceFrame(
         thumb,
-        `Interface do sistema ${project.title}`,
-        project.title,
+        `Visão geral da ${project.title}`,
+        "Central de Automação · Visão Geral",
         "lazy"
       );
 
       return `
-        <article class="supporting-stage" data-aos="fade-up">
-          <div class="supporting-stage-copy">
-            <span class="product-kicker">Automação Documental</span>
+        <article class="supporting-stage automation-stage" data-aos="fade-up">
+          <div class="auto-head">
+            <span class="product-kicker">Automação Operacional &amp; Documental</span>
             <h3>${title}</h3>
-            <p>
-              Separação automática de holerites, folhas de ponto, XMLs de NF-e e envios recorrentes por e-mail sem triagem manual.
-            </p>
-            <a href="projeto-template.html?id=${id}" class="text-link">
-              Conhecer o projeto <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </a>
+            <p>${subtitle}</p>
           </div>
+
           <a href="projeto-template.html?id=${id}" class="supporting-stage-media has-inset" aria-label="Conhecer o projeto ${title}">
+            <div class="auto-media-glow" aria-hidden="true"></div>
             ${frame}
             <div class="dual-secondary" aria-hidden="true">
-              <img src="${escapeHtml(secondaryThumb)}" data-fallback="${getFallbackImage()}" alt="Módulo de processamento — ${title}" loading="lazy">
+              <div class="dual-secondary-bar">
+                <span></span><span></span><span></span>
+                <small>Conferência e envio em lote</small>
+              </div>
+              <div class="dual-secondary-screen">
+                <img src="${escapeHtml(secondaryThumb)}" data-fallback="${getFallbackImage()}" alt="" loading="lazy">
+              </div>
             </div>
           </a>
+
+          <div class="auto-details">
+            <div class="auto-compare-heading">
+              <span class="auto-details-eyebrow">Do trabalho manual ao fluxo integrado</span>
+              <p>Menos tarefas repetitivas. Mais consistência e rastreabilidade.</p>
+            </div>
+
+            <div class="auto-compare-grid" aria-label="Comparativo entre o processo manual e o fluxo automatizado">
+              <div class="auto-compare-card is-before">
+                <span class="compare-tag">Antes · Processo manual</span>
+                <ul class="compare-list">
+                  <li>
+                    <i class="fas fa-times-circle" aria-hidden="true"></i>
+                    <span>Conferência e organização de documentos arquivo por arquivo</span>
+                  </li>
+                  <li>
+                    <i class="fas fa-times-circle" aria-hidden="true"></i>
+                    <span>Envios e tarefas repetidos em diferentes ferramentas</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="auto-compare-card is-after">
+                <span class="compare-tag"><i class="fas fa-bolt" aria-hidden="true"></i> Com automação</span>
+                <ul class="compare-list">
+                  <li>
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <span>Processamento em lote com pré-visualização antes do envio</span>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <span>Rotinas centralizadas e registro do que foi processado</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="auto-tools-strip" aria-label="Canais, arquivos e ferramentas integrados">
+              <span class="auto-tools-label">Canais e formatos integrados</span>
+              <div class="auto-tools-list">
+                <span class="auto-tool-chip"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</span>
+                <span class="auto-tool-chip"><i class="fas fa-envelope" aria-hidden="true"></i> E-mail &amp; Outlook</span>
+                <span class="auto-tool-chip"><i class="fas fa-file-code" aria-hidden="true"></i> PDF, XML &amp; DANFE</span>
+                <span class="auto-tool-chip"><i class="fas fa-cloud" aria-hidden="true"></i> OneDrive &amp; Planilhas</span>
+              </div>
+            </div>
+
+            <a href="projeto-template.html?id=${id}" class="text-link">
+              Explorar funcionalidades <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
         </article>`;
     },
 

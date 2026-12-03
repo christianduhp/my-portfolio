@@ -6,22 +6,28 @@ export function initParticlesJS() {
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
     : null;
 
-  const renderParticles = () => {
+  let lastRenderedTheme = null;
+
+  const renderParticles = (force = false) => {
     if (typeof window.particlesJS === "undefined") return false;
+
+    const currentTheme =
+      document.documentElement.getAttribute("data-theme") === "light"
+        ? "light"
+        : "dark";
+
+    if (!force && lastRenderedTheme === currentTheme) {
+      return true;
+    }
+    lastRenderedTheme = currentTheme;
 
     const reduceMotion = motionQuery ? motionQuery.matches : false;
     const isMobile = window.innerWidth < 768;
-    const isLight =
-      document.documentElement.getAttribute("data-theme") === "light";
+    const isLight = currentTheme === "light";
 
     if (window.pJSDom && window.pJSDom.length > 0) {
       window.pJSDom.forEach((instance) => {
-        if (
-          instance &&
-          instance.pJS &&
-          instance.pJS.fn &&
-          instance.pJS.fn.vendors
-        ) {
+        if (instance?.pJS?.fn?.vendors) {
           instance.pJS.fn.vendors.destroypJS();
         }
       });
@@ -33,51 +39,28 @@ export function initParticlesJS() {
     window.particlesJS("particles-js", {
       particles: {
         number: {
-          value: reduceMotion ? 55 : isMobile ? 30 : 65,
-          density: {
-            enable: true,
-            value_area: 850,
-          },
+          value: reduceMotion ? 40 : isMobile ? 24 : 52,
+          density: { enable: true, value_area: 900 },
         },
-
-        color: {
-          value: particleColor,
-        },
-
-        shape: {
-          type: "circle",
-        },
-
+        color: { value: particleColor },
+        shape: { type: "circle" },
         opacity: {
-          value: isLight ? 0.85 : 0.8,
+          value: isLight ? 0.8 : 0.75,
           random: true,
-          anim: {
-            enable: true,
-            speed: 0.5,
-            opacity_min: 0.3,
-            sync: false,
-          },
+          anim: { enable: true, speed: 0.45, opacity_min: 0.3, sync: false },
         },
-
         size: {
           value: 2.5,
           random: true,
-          anim: {
-            enable: true,
-            speed: 1,
-            size_min: 1,
-            sync: false,
-          },
+          anim: { enable: false },
         },
-
         line_linked: {
           enable: true,
-          distance: isMobile ? 145 : 180,
+          distance: isMobile ? 140 : 175,
           color: particleColor,
-          opacity: isLight ? 0.24 : 0.3,
+          opacity: isLight ? 0.22 : 0.28,
           width: 1,
         },
-
         move: {
           enable: !reduceMotion,
           speed: 0.35,
@@ -86,40 +69,41 @@ export function initParticlesJS() {
           straight: false,
           out_mode: "out",
           bounce: false,
-          attract: {
-            enable: false,
-          },
+          attract: { enable: false },
         },
       },
       interactivity: {
         detect_on: "canvas",
         events: {
-          onhover: {
-            enable: false,
-          },
-          onclick: {
-            enable: false,
-          },
+          onhover: { enable: false },
+          onclick: { enable: false },
           resize: true,
         },
       },
-      retina_detect: true,
+      retina_detect: false,
     });
 
     return true;
   };
 
-  if (!renderParticles()) {
-    window.addEventListener("load", renderParticles, { once: true });
+  const scheduleStart = () => {
+    const start = () => renderParticles(true);
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(start, { timeout: 600 });
+    } else {
+      setTimeout(start, 120);
+    }
+  };
+
+  if (document.readyState === "complete") {
+    scheduleStart();
+  } else {
+    window.addEventListener("load", scheduleStart, { once: true });
   }
 
-  window.addEventListener("themechange", () => {
-    renderParticles();
-  });
+  window.addEventListener("themechange", () => renderParticles(false));
 
   if (motionQuery && typeof motionQuery.addEventListener === "function") {
-    motionQuery.addEventListener("change", () => {
-      renderParticles();
-    });
+    motionQuery.addEventListener("change", () => renderParticles(true));
   }
 }

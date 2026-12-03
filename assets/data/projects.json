@@ -2,35 +2,38 @@
   {
     "id": "central-automacoes",
     "title": "Central de Automação",
-    "subtitle": "Automação de rotinas documentais, holerites, folhas de ponto e envios recorrentes",
+    "subtitle": "Automatiza rotinas financeiras e documentais: processa arquivos em lote, organiza informações, prepara envios e apoia conferências operacionais.",
     "category": "automacao",
     "categoryLabel": "Automação & Documentos",
     "featured": true,
     "thumbnailImage": "assets/images/projects/central-automacoes.webp",
     "heroImage": "assets/images/projects/central-automacoes.webp",
-    "client": "Operação Comercial e Administrativa",
+    "client": "Operação Comercial, Financeira e Administrativa",
     "myRole": "Arquitetura e Desenvolvimento Full-Stack",
     "technologies": [
       "Python",
       "Flask",
-      "MySQL",
+      "SQLite / PostgreSQL",
+      "Automação PDF & XML",
+      "WhatsApp & E-mail",
       "JavaScript",
       "Bootstrap"
     ],
     "liveLink": null,
-    "problem": "Rotinas administrativas e financeiras dependiam da abertura manual de arquivos, separação página por página de holerites e folhas de ponto, organização manual de XML e PDF e envio individual de boletos e documentos por e-mail.",
-    "solution": "Desenvolvi um portal interno em Flask que separa documentos em lote automaticamente por colaborador, baixa e organiza arquivos XML e PDF, consolida resumos salariais e automatiza o envio recorrente de boletos e documentos por e-mail.",
-    "practicalResult": "Eliminação da triagem manual de arquivos em lote, padronização das entregas internas e redução expressiva de retrabalho nas rotinas administrativas e financeiras.",
+    "problem": "Rotinas importantes dependiam de tarefas manuais e ferramentas separadas: localizar e conferir XMLs, DANFEs, boletos e comprovantes, separar holerites e folhas de ponto, preparar envios e gerar materiais visuais.",
+    "solution": "Desenvolvi uma central web em Python e Flask que reúne essas atividades em módulos integrados. A aplicação oferece processamento em lote de PDFs e XMLs, pré-visualização antes dos envios, conferência de ponto, geração de relatórios e criação automatizada de materiais visuais, com registro das execuções.",
+    "practicalResult": "Menos etapas manuais e retrabalho, maior previsibilidade na execução das rotinas e histórico para consultar o que foi processado ou enviado.",
     "deliverables": [
-      "Separação automática de holerites e folhas de ponto por colaborador",
-      "Download, leitura e organização estruturada de arquivos XML e PDF",
-      "Consolidação automatizada de resumos salariais e conferências",
-      "Disparo automatizado de boletos e documentos por e-mail com registro de envio"
+      "Cruzamento de notas fiscais e boletos, com pré-visualização e envio por e-mail ou WhatsApp",
+      "Captura, leitura e organização de PDFs, XMLs, DANFEs e comprovantes de despesas",
+      "Conferência de ponto e geração de relatórios de horas extras",
+      "Geração em lote de stories e outros materiais visuais"
     ],
     "galleryImages": [
       "assets/images/projects/central-automacoes.webp",
       "assets/images/projects/central-automacoes-1.webp",
-      "assets/images/projects/central-automacoes-2.webp"
+      "assets/images/projects/central-automacoes-2.webp",
+      "assets/images/projects/central-automacoes-3.webp"
     ]
   },
   {
@@ -67,7 +70,6 @@
       "assets/images/projects/gestao-pagamentos-2.webp",
       "assets/images/projects/gestao-pagamentos-3.webp",
       "assets/images/projects/gestao-pagamentos-4.webp"
-      
     ]
   },
   {
