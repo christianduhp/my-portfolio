@@ -242,11 +242,11 @@ const PortfolioApp = {
       const title = escapeHtml(project.title);
       const subtitle = escapeHtml(
         project.subtitle ||
-          "Automatiza rotinas financeiras e documentais, do processamento de arquivos ao envio e acompanhamento das operações."
+        "Automatiza rotinas financeiras e documentais, do processamento de arquivos ao envio e acompanhamento das operações."
       );
       const thumb = sanitizeAssetPath(project.thumbnailImage);
       const secondaryThumb = sanitizeAssetPath(
-        "assets/images/projects/central-automacoes-3.webp"
+        "assets/images/projects/central-automacoes-4.webp"
       );
       const frame = PortfolioApp.templates.createDeviceFrame(
         thumb,
@@ -269,7 +269,7 @@ const PortfolioApp = {
             <div class="dual-secondary" aria-hidden="true">
               <div class="dual-secondary-bar">
                 <span></span><span></span><span></span>
-                <small>Conferência e envio em lote</small>
+                <small>Regsitro e controle de rotinas</small>
               </div>
               <div class="dual-secondary-screen">
                 <img src="${escapeHtml(secondaryThumb)}" data-fallback="${getFallbackImage()}" alt="" loading="lazy">
@@ -392,8 +392,8 @@ const PortfolioApp = {
         deliverablesHtml = `
           <ul class="deliverables-clean">
             ${project.deliverables
-              .map((item) => `<li>${escapeHtml(item)}</li>`)
-              .join("")}
+            .map((item) => `<li>${escapeHtml(item)}</li>`)
+            .join("")}
           </ul>`;
       }
 
@@ -411,14 +411,14 @@ const PortfolioApp = {
               </div>
               <div class="screens-grid">
                 ${project.galleryImages
-                  .map((img, idx) => {
-                    const safeImg = escapeHtml(sanitizeAssetPath(img));
-                    return `
+            .map((img, idx) => {
+              const safeImg = escapeHtml(sanitizeAssetPath(img));
+              return `
                     <a href="${safeImg}" class="screen-shot">
                       <img src="${safeImg}" data-fallback="${getFallbackImage()}" alt="Tela ${idx + 1} — ${title}" loading="lazy">
                     </a>`;
-                  })
-                  .join("")}
+            })
+            .join("")}
               </div>
             </div>
           </section>`;
@@ -426,8 +426,8 @@ const PortfolioApp = {
 
       const techTagsHtml = Array.isArray(project.technologies)
         ? project.technologies
-            .map((tech) => `<span class="spec-tag">${escapeHtml(tech)}</span>`)
-            .join("")
+          .map((tech) => `<span class="spec-tag">${escapeHtml(tech)}</span>`)
+          .join("")
         : "";
 
       const integrationsHtml =
@@ -435,8 +435,8 @@ const PortfolioApp = {
           ? `<dl class="spec-row">
               <dt>Integrações Conectadas</dt>
               <dd class="spec-tags">${project.integrations
-                .map((item) => `<span class="spec-tag">${escapeHtml(item)}</span>`)
-                .join("")}</dd>
+            .map((item) => `<span class="spec-tag">${escapeHtml(item)}</span>`)
+            .join("")}</dd>
             </dl>`
           : "";
 
@@ -461,15 +461,14 @@ const PortfolioApp = {
               <span class="eyebrow">${categoryLabel}</span>
               <h1>${title}</h1>
               <p>${subtitle}</p>
-              ${
-                safeLiveLink
-                  ? `<div class="case-header-actions">
+              ${safeLiveLink
+          ? `<div class="case-header-actions">
                       <a href="${escapeHtml(safeLiveLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
                         <i class="fas fa-external-link-alt" aria-hidden="true"></i> Acessar demonstração
                       </a>
                     </div>`
-                  : ""
-              }
+          : ""
+        }
             </div>
 
             <div class="case-hero-stage">
