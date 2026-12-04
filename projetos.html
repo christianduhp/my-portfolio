@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -31,10 +31,10 @@
                 var saved = localStorage.getItem("co-portfolio-theme");
                 document.documentElement.setAttribute(
                     "data-theme",
-                    saved === "dark" ? "dark" : "light"
+                    saved === "light" ? "light" : "dark"
                 );
             } catch (e) {
-                document.documentElement.setAttribute("data-theme", "light");
+                document.documentElement.setAttribute("data-theme", "dark");
             }
         })();
     </script>
@@ -49,7 +49,7 @@
     <header class="header">
         <nav class="navbar" aria-label="Menu principal">
             <a href="index.html" class="logo" aria-label="Christian Oliveira — Página Inicial">
-                <img src="assets/images/light-bg/logo-name-dark.svg" data-logo-variant="name" alt="Christian Oliveira"
+                <img src="assets/images/dark-bg/logo-name-light.svg" data-logo-variant="name" alt="Christian Oliveira"
                     height="40">
             </a>
 

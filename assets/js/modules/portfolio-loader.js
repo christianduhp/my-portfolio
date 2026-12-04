@@ -87,7 +87,7 @@ const PortfolioApp = {
             img.src = img.dataset.fallback || getFallbackImage();
             img.classList.add("is-fallback-image");
           },
-          { once: true }
+          { once: true },
         );
       });
     },
@@ -106,6 +106,50 @@ const PortfolioApp = {
         } else {
           img.addEventListener("load", applyOrientation, { once: true });
         }
+      });
+    },
+
+    // Adicione dentro de PortfolioApp.utils:
+    initShowcaseInteractions() {
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const canHover = window.matchMedia(
+        "(hover: hover) and (pointer: fine)",
+      ).matches;
+
+      // 1. Spotlight sutil seguindo o cursor no card do Portal RH
+      if (!reducedMotion && canHover) {
+        document.querySelectorAll(".flagship-stage").forEach((stage) => {
+          let rafId = null;
+          stage.addEventListener("pointermove", (e) => {
+            if (rafId) return;
+            rafId = requestAnimationFrame(() => {
+              const rect = stage.getBoundingClientRect();
+              const x = ((e.clientX - rect.left) / rect.width) * 100;
+              const y = ((e.clientY - rect.top) / rect.height) * 100;
+              stage.style.setProperty("--mouse-x", `${x.toFixed(1)}%`);
+              stage.style.setProperty("--mouse-y", `${y.toFixed(1)}%`);
+              rafId = null;
+            });
+          });
+        });
+      }
+
+      // 2. Progresso interativo nas 3 etapas do fluxo da Central de Automação
+      const flowSteps = Array.from(document.querySelectorAll(".ca-flow-step"));
+      flowSteps.forEach((step, idx) => {
+        step.addEventListener("mouseenter", () => {
+          flowSteps.forEach((s, i) => {
+            s.classList.toggle("is-active", i === idx);
+            s.classList.toggle("is-passed", i < idx);
+          });
+        });
+        step.addEventListener("mouseleave", () => {
+          flowSteps.forEach((s) =>
+            s.classList.remove("is-active", "is-passed"),
+          );
+        });
       });
     },
   },
@@ -130,17 +174,22 @@ const PortfolioApp = {
       const id = sanitizeId(project.id);
       const title = escapeHtml(project.title);
       const desktopThumb = sanitizeAssetPath(project.thumbnailImage);
-      const mobilePrimary = sanitizeAssetPath("assets/images/projects/portal-rh-2.webp");
-      const mobileSecondary = sanitizeAssetPath("assets/images/projects/portal-rh-1.webp");
+      const mobilePrimary = sanitizeAssetPath(
+        "assets/images/projects/portal-rh-2.webp",
+      );
+      const mobileSecondary = sanitizeAssetPath(
+        "assets/images/projects/portal-rh-1.webp",
+      );
       const desktopFrame = PortfolioApp.templates.createDeviceFrame(
         desktopThumb,
         `Painel administrativo do ${project.title}`,
         "Portal RH · Visão Administrativa & Colaborador",
-        "lazy"
+        "lazy",
       );
 
       return `
         <article class="flagship-stage" data-aos="fade-up">
+        <div class="rh-ambient-aura" aria-hidden="true"></div>
           <div class="flagship-head">
             <div class="flagship-head-copy">
               <span class="product-kicker">Plataforma Interna · Leitura de PDF &amp; E-mail</span>
@@ -240,92 +289,195 @@ const PortfolioApp = {
     createCentralAutomacaoShowcase(project) {
       const id = sanitizeId(project.id);
       const title = escapeHtml(project.title);
-      const subtitle = escapeHtml(
-        project.subtitle ||
-        "Automatiza rotinas financeiras e documentais, do processamento de arquivos ao envio e acompanhamento das operações."
-      );
       const thumb = sanitizeAssetPath(project.thumbnailImage);
       const secondaryThumb = sanitizeAssetPath(
-        "assets/images/projects/central-automacoes-4.webp"
+        "assets/images/projects/central-automacoes-4.webp",
       );
-      const frame = PortfolioApp.templates.createDeviceFrame(
-        thumb,
-        `Visão geral da ${project.title}`,
-        "Central de Automação · Visão Geral",
-        "lazy"
-      );
+      const fallback = getFallbackImage();
 
       return `
-        <article class="supporting-stage automation-stage" data-aos="fade-up">
-          <div class="auto-head">
-            <span class="product-kicker">Automação Operacional &amp; Documental</span>
-            <h3>${title}</h3>
-            <p>${subtitle}</p>
+        <article class="ca-showcase" aria-labelledby="ca-showcase-title">
+          <div class="ca-ambient-glow" aria-hidden="true"></div>
+
+          <!-- ÁREA A + ÁREA B: COMPOSIÇÃO ASSIMÉTRICA -->
+          <div class="ca-top-grid">
+            <!-- ÁREA A — HERO EDITORIAL -->
+            <div class="ca-hero" data-aos="fade-up">
+              <div class="ca-eyebrow">
+                <span class="ca-eyebrow-dot" aria-hidden="true"></span>
+                <span>Automação Operacional &amp; Documental</span>
+              </div>
+
+              <h3 id="ca-showcase-title" class="ca-title">
+                Sua operação acontece.<br>
+                <span class="ca-title-accent">A automação cuida do resto.</span>
+              </h3>
+
+              <p class="ca-description">
+                Uma central integrada para processar documentos, organizar rotinas e conectar ferramentas. Menos tarefas manuais, mais consistência e rastreabilidade operacional.
+              </p>
+
+              <div class="ca-cta-row">
+                <a href="projeto-template.html?id=${id}" class="ca-cta">
+                  <span>Explorar funcionalidades</span>
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <ul class="ca-capabilities" aria-label="Capacidades reais da plataforma">
+                <li class="ca-capability-item">
+                  <i class="fas fa-check" aria-hidden="true"></i>
+                  <span>Processamento documental</span>
+                </li>
+                <li class="ca-capability-item">
+                  <i class="fas fa-check" aria-hidden="true"></i>
+                  <span>Integrações operacionais</span>
+                </li>
+                <li class="ca-capability-item">
+                  <i class="fas fa-check" aria-hidden="true"></i>
+                  <span>Rotinas automatizadas</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ÁREA B — FLOATING PRODUCT SHOWCASE -->
+            <div class="ca-stage" aria-label="Interfaces reais da ${title}">
+              <div class="ca-stage-glow" aria-hidden="true"></div>
+
+              <!-- Indicador flutuante superior -->
+              <div class="ca-float-badge is-top" data-aos="fade-up" data-aos-delay="220" aria-hidden="true">
+                <span class="ca-status-dot"></span>
+                <span>WhatsApp conectado</span>
+              </div>
+
+              <!-- Interface Principal: Visão Geral -->
+              <a href="projeto-template.html?id=${id}" class="ca-device ca-device-primary" data-aos="fade-up" data-aos-delay="60" aria-label="Explorar funcionalidades da ${title}">
+                <div class="ca-device-bar" aria-hidden="true">
+                  <div class="ca-device-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="ca-device-label">Central de Automação · Visão Geral</span>
+                </div>
+                <div class="ca-device-screen">
+                  <img
+                    src="${escapeHtml(thumb)}"
+                    data-fallback="${escapeHtml(fallback)}"
+                    alt="Visão geral da ${title} com os módulos operacionais e documentais"
+                    loading="lazy"
+                  >
+                </div>
+              </a>
+
+              <!-- Interface Secundária Sobreposta: Registro e Controle de Rotinas -->
+              <a href="projeto-template.html?id=${id}" class="ca-device ca-device-secondary" data-aos="fade-up" data-aos-delay="180" tabindex="-1" aria-hidden="true">
+                <div class="ca-device-bar">
+                  <div class="ca-device-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="ca-device-label">Registro e controle de rotinas</span>
+                </div>
+                <div class="ca-device-screen">
+                  <img
+                    src="${escapeHtml(secondaryThumb)}"
+                    data-fallback="${escapeHtml(fallback)}"
+                    alt=""
+                    loading="lazy"
+                  >
+                </div>
+              </a>
+
+              <!-- Indicador flutuante inferior -->
+              <div class="ca-float-badge is-bottom" data-aos="fade-up" data-aos-delay="280" aria-hidden="true">
+                <i class="fas fa-clock"></i>
+                <span>Rotina agendada</span>
+              </div>
+            </div>
           </div>
 
-          <a href="projeto-template.html?id=${id}" class="supporting-stage-media has-inset" aria-label="Conhecer o projeto ${title}">
-            <div class="auto-media-glow" aria-hidden="true"></div>
-            ${frame}
-            <div class="dual-secondary" aria-hidden="true">
-              <div class="dual-secondary-bar">
-                <span></span><span></span><span></span>
-                <small>Regsitro e controle de rotinas</small>
-              </div>
-              <div class="dual-secondary-screen">
-                <img src="${escapeHtml(secondaryThumb)}" data-fallback="${getFallbackImage()}" alt="" loading="lazy">
-              </div>
-            </div>
-          </a>
-
-          <div class="auto-details">
-            <div class="auto-compare-heading">
-              <span class="auto-details-eyebrow">Do trabalho manual ao fluxo integrado</span>
-              <p>Menos tarefas repetitivas. Mais consistência e rastreabilidade.</p>
+          <!-- ÁREA C — FLUXO OPERACIONAL (3 ETAPAS CONTÍNUAS) -->
+          <div class="ca-flow" data-aos="fade-up" aria-labelledby="ca-flow-title">
+            <div class="ca-flow-header">
+              <h4 id="ca-flow-title" class="ca-flow-title">Do trabalho manual ao fluxo integrado.</h4>
+              <p class="ca-flow-subtitle">
+                Uma operação conectada, da entrada dos documentos à execução das rotinas.
+              </p>
             </div>
 
-            <div class="auto-compare-grid" aria-label="Comparativo entre o processo manual e o fluxo automatizado">
-              <div class="auto-compare-card is-before">
-                <span class="compare-tag">Antes · Processo manual</span>
-                <ul class="compare-list">
-                  <li>
-                    <i class="fas fa-times-circle" aria-hidden="true"></i>
-                    <span>Conferência e organização de documentos arquivo por arquivo</span>
-                  </li>
-                  <li>
-                    <i class="fas fa-times-circle" aria-hidden="true"></i>
-                    <span>Envios e tarefas repetidos em diferentes ferramentas</span>
-                  </li>
-                </ul>
-              </div>
+            <ol class="ca-flow-track">
+              <li class="ca-flow-step" data-aos="fade-up" data-aos-delay="60">
+                <div class="ca-step-head">
+                  <div class="ca-step-icon" aria-hidden="true">
+                    <i class="fas fa-file-invoice"></i>
+                  </div>
+                  <span class="ca-step-connector" aria-hidden="true"></span>
+                </div>
+                <span class="ca-step-num">01 · Entrada</span>
+                <h5 class="ca-step-title">Entrada de dados</h5>
+                <p class="ca-step-desc">
+                  Documentos, planilhas e informações chegam de diferentes canais.
+                </p>
+                <span class="ca-step-meta">PDF · XML · DANFE · E-mail · Planilhas</span>
+              </li>
 
-              <div class="auto-compare-card is-after">
-                <span class="compare-tag"><i class="fas fa-bolt" aria-hidden="true"></i> Com automação</span>
-                <ul class="compare-list">
-                  <li>
-                    <i class="fas fa-check-circle" aria-hidden="true"></i>
-                    <span>Processamento em lote com pré-visualização antes do envio</span>
-                  </li>
-                  <li>
-                    <i class="fas fa-check-circle" aria-hidden="true"></i>
-                    <span>Rotinas centralizadas e registro do que foi processado</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
+              <li class="ca-flow-step" data-aos="fade-up" data-aos-delay="160">
+                <div class="ca-step-head">
+                  <div class="ca-step-icon" aria-hidden="true">
+                    <i class="fas fa-cogs"></i>
+                  </div>
+                  <span class="ca-step-connector" aria-hidden="true"></span>
+                </div>
+                <span class="ca-step-num">02 · Processamento</span>
+                <h5 class="ca-step-title">Processamento inteligente</h5>
+                <p class="ca-step-desc">
+                  Informações são organizadas, processadas e preparadas para as próximas etapas.
+                </p>
+              </li>
 
-            <div class="auto-tools-strip" aria-label="Canais, arquivos e ferramentas integrados">
-              <span class="auto-tools-label">Canais e formatos integrados</span>
-              <div class="auto-tools-list">
-                <span class="auto-tool-chip"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</span>
-                <span class="auto-tool-chip"><i class="fas fa-envelope" aria-hidden="true"></i> E-mail &amp; Outlook</span>
-                <span class="auto-tool-chip"><i class="fas fa-file-code" aria-hidden="true"></i> PDF, XML &amp; DANFE</span>
-                <span class="auto-tool-chip"><i class="fas fa-cloud" aria-hidden="true"></i> OneDrive &amp; Planilhas</span>
-              </div>
-            </div>
+              <li class="ca-flow-step" data-aos="fade-up" data-aos-delay="260">
+                <div class="ca-step-head">
+                  <div class="ca-step-icon" aria-hidden="true">
+                    <i class="fas fa-check-circle"></i>
+                  </div>
+                </div>
+                <span class="ca-step-num">03 · Execução</span>
+                <h5 class="ca-step-title">Execução integrada</h5>
+                <p class="ca-step-desc">
+                  Rotinas são executadas, informações são encaminhadas e operações ficam registradas.
+                </p>
+              </li>
+            </ol>
+          </div>
 
-            <a href="projeto-template.html?id=${id}" class="text-link">
-              Explorar funcionalidades <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </a>
+          <!-- ÁREA D — ECOSSISTEMA DE INTEGRAÇÕES -->
+          <div class="ca-ecosystem" data-aos="fade-up">
+            <span class="ca-ecosystem-title">Um ecossistema conectado.</span>
+
+            <ul class="ca-ecosystem-strip" aria-label="Ferramentas e formatos integrados">
+              <li class="ca-eco-item">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                <span>WhatsApp</span>
+              </li>
+              <li class="ca-eco-sep" aria-hidden="true">·</li>
+              <li class="ca-eco-item">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <span>E-mail &amp; Outlook</span>
+              </li>
+              <li class="ca-eco-sep" aria-hidden="true">·</li>
+              <li class="ca-eco-item">
+                <i class="fas fa-file-code" aria-hidden="true"></i>
+                <span>PDF, XML &amp; DANFE</span>
+              </li>
+              <li class="ca-eco-sep" aria-hidden="true">·</li>
+              <li class="ca-eco-item">
+                <i class="fas fa-cloud" aria-hidden="true"></i>
+                <span>OneDrive</span>
+              </li>
+              <li class="ca-eco-sep" aria-hidden="true">·</li>
+              <li class="ca-eco-item">
+                <i class="fas fa-table" aria-hidden="true"></i>
+                <span>Planilhas</span>
+              </li>
+            </ul>
           </div>
         </article>`;
     },
@@ -341,7 +493,7 @@ const PortfolioApp = {
         thumb,
         `Prévia de ${project.title}`,
         project.categoryLabel || project.title,
-        "lazy"
+        "lazy",
       );
 
       return `
@@ -360,7 +512,7 @@ const PortfolioApp = {
       const title = escapeHtml(project.title);
       const subtitle = escapeHtml(project.subtitle);
       const categoryLabel = escapeHtml(
-        project.categoryLabel || "Estudo de Caso"
+        project.categoryLabel || "Estudo de Caso",
       );
       const heroImage = sanitizeAssetPath(project.heroImage);
       const problemText = escapeHtml(project.problem || "");
@@ -373,7 +525,7 @@ const PortfolioApp = {
       const nextId = sanitizeId(nextProject.id);
       const nextTitle = escapeHtml(nextProject.title);
       const waHref = escapeHtml(
-        PortfolioApp.utils.buildProjectWaLink(project.title)
+        PortfolioApp.utils.buildProjectWaLink(project.title),
       );
       const safeLiveLink = sanitizeExternalUrl(project.liveLink);
 
@@ -381,7 +533,7 @@ const PortfolioApp = {
         heroImage,
         `Tela principal — ${project.title}`,
         project.title,
-        "eager"
+        "eager",
       );
 
       let deliverablesHtml = "";
@@ -392,8 +544,8 @@ const PortfolioApp = {
         deliverablesHtml = `
           <ul class="deliverables-clean">
             ${project.deliverables
-            .map((item) => `<li>${escapeHtml(item)}</li>`)
-            .join("")}
+              .map((item) => `<li>${escapeHtml(item)}</li>`)
+              .join("")}
           </ul>`;
       }
 
@@ -411,14 +563,14 @@ const PortfolioApp = {
               </div>
               <div class="screens-grid">
                 ${project.galleryImages
-            .map((img, idx) => {
-              const safeImg = escapeHtml(sanitizeAssetPath(img));
-              return `
+                  .map((img, idx) => {
+                    const safeImg = escapeHtml(sanitizeAssetPath(img));
+                    return `
                     <a href="${safeImg}" class="screen-shot">
                       <img src="${safeImg}" data-fallback="${getFallbackImage()}" alt="Tela ${idx + 1} — ${title}" loading="lazy">
                     </a>`;
-            })
-            .join("")}
+                  })
+                  .join("")}
               </div>
             </div>
           </section>`;
@@ -426,8 +578,8 @@ const PortfolioApp = {
 
       const techTagsHtml = Array.isArray(project.technologies)
         ? project.technologies
-          .map((tech) => `<span class="spec-tag">${escapeHtml(tech)}</span>`)
-          .join("")
+            .map((tech) => `<span class="spec-tag">${escapeHtml(tech)}</span>`)
+            .join("")
         : "";
 
       const integrationsHtml =
@@ -435,8 +587,10 @@ const PortfolioApp = {
           ? `<dl class="spec-row">
               <dt>Integrações Conectadas</dt>
               <dd class="spec-tags">${project.integrations
-            .map((item) => `<span class="spec-tag">${escapeHtml(item)}</span>`)
-            .join("")}</dd>
+                .map(
+                  (item) => `<span class="spec-tag">${escapeHtml(item)}</span>`,
+                )
+                .join("")}</dd>
             </dl>`
           : "";
 
@@ -461,14 +615,15 @@ const PortfolioApp = {
               <span class="eyebrow">${categoryLabel}</span>
               <h1>${title}</h1>
               <p>${subtitle}</p>
-              ${safeLiveLink
-          ? `<div class="case-header-actions">
+              ${
+                safeLiveLink
+                  ? `<div class="case-header-actions">
                       <a href="${escapeHtml(safeLiveLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
                         <i class="fas fa-external-link-alt" aria-hidden="true"></i> Acessar demonstração
                       </a>
                     </div>`
-          : ""
-        }
+                  : ""
+              }
             </div>
 
             <div class="case-hero-stage">
@@ -537,13 +692,10 @@ const PortfolioApp = {
       if (!container) return;
 
       const portalRh = PortfolioApp.state.projects.find(
-        (p) => p.id === "portal-rh"
+        (p) => p.id === "portal-rh",
       );
       const centralAutomacoes = PortfolioApp.state.projects.find(
-        (p) => p.id === "central-automacoes"
-      );
-      const gestaoPagamentos = PortfolioApp.state.projects.find(
-        (p) => p.id === "gestao-pagamentos"
+        (p) => p.id === "central-automacoes",
       );
 
       const blocks = [];
@@ -552,13 +704,15 @@ const PortfolioApp = {
       }
       if (centralAutomacoes) {
         blocks.push(
-          PortfolioApp.templates.createCentralAutomacaoShowcase(centralAutomacoes)
+          PortfolioApp.templates.createCentralAutomacaoShowcase(
+            centralAutomacoes,
+          ),
         );
       }
 
-
       container.innerHTML = blocks.join("");
       PortfolioApp.utils.attachImageFallbacks(container);
+      PortfolioApp.utils.initShowcaseInteractions();
     },
 
     allProjects() {
@@ -588,7 +742,7 @@ const PortfolioApp = {
         PortfolioApp.elements.filterButtons.forEach((btn) => {
           btn.addEventListener("click", () => {
             PortfolioApp.elements.filterButtons.forEach((b) =>
-              b.classList.remove("active")
+              b.classList.remove("active"),
             );
             btn.classList.add("active");
             renderFiltered(btn.dataset.filter || "all");
@@ -619,7 +773,7 @@ const PortfolioApp = {
       content.innerHTML = PortfolioApp.templates.createSingleProjectPage(
         project,
         prevProject,
-        nextProject
+        nextProject,
       );
       PortfolioApp.utils.attachImageFallbacks(content);
       PortfolioApp.utils.detectPortraitScreens(content);
